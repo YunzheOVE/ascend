@@ -253,6 +253,13 @@ class Handler(BaseHTTPRequestHandler):
                 save_json(NOTES, notes)
             return self.reply(200, {"ok": True})
         code = str(body.get("code", ""))
+        if self.path == "/api/check":  # live syntax check: compile() only parses, it never runs the code
+            try:
+                compile(code, "solution.py", "exec", dont_inherit=True)
+                return self.reply(200, {})
+            except (SyntaxError, ValueError) as e:  # SyntaxError includes IndentationError
+                return self.reply(200, {"line": getattr(e, "lineno", None), "col": getattr(e, "offset", None),
+                                        "end": getattr(e, "end_offset", None), "msg": getattr(e, "msg", str(e))})
         os.makedirs(SOLUTIONS, exist_ok=True)
         with open(os.path.join(SOLUTIONS, p.id + ".py"), "w", encoding="utf-8") as f:
             f.write(code)
