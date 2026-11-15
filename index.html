@@ -17,6 +17,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/dialog/dialog.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/search/searchcursor.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/search/search.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/anyword-hint.min.js"></script>
 <style>
   :root {
     --bg:#f7f7f5; --surface:#ffffff; --surface-2:#f1f1ee; --border:#e7e7e2; --border-strong:#d5d5ce;
@@ -343,6 +348,17 @@
   .CodeMirror-matchingbracket { color:inherit !important; background:var(--accent-soft); }
   .cm-err-line { background:var(--red-soft); }
   .cm-err { text-decoration:underline wavy var(--red); text-underline-offset:3px; }
+  /* find/replace bar and autocomplete list (the add-ons' own CSS is light-only, so these replace it) */
+  .CodeMirror-dialog { position:absolute; left:0; right:0; z-index:15; padding:6px 12px; background:var(--surface); color:var(--text); font:13px var(--font); }
+  .CodeMirror-dialog-top { top:0; border-bottom:1px solid var(--border); }
+  .CodeMirror-dialog-bottom { bottom:0; border-top:1px solid var(--border); }
+  .CodeMirror-dialog input { width:20em; border:0; outline:0; background:transparent; color:inherit; font:13px var(--mono); }
+  .CodeMirror-dialog button { font:12px var(--font); }
+  .CodeMirror-search-hint { color:var(--faint); }
+  .cm-searching { background:var(--amber-soft); }
+  .CodeMirror-hints { position:absolute; z-index:50; overflow-y:auto; max-height:16em; margin:0; padding:3px; list-style:none; background:var(--surface); border:1px solid var(--border); border-radius:8px; box-shadow:var(--shadow); font:13px/1.6 var(--mono); }
+  .CodeMirror-hint { padding:0 8px; border-radius:5px; color:var(--text); white-space:pre; cursor:pointer; }
+  li.CodeMirror-hint-active { background:var(--accent-soft); }
 
   /* ---------- command palette, toast, confetti ---------- */
   .overlay { position:fixed; inset:0; z-index:50; display:flex; justify-content:center; align-items:flex-start; padding:12vh 16px 16px; background:rgba(10,10,12,.35); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); animation:fade .15s ease; }
@@ -584,12 +600,20 @@ const EMPTY = `<div class="empty"><kbd>Ctrl</kbd> <kbd>Enter</kbd> runs the exam
 const editor = window.CodeMirror
   ? CodeMirror.fromTextArea($("#code"), { mode: "python", lineNumbers: true, indentUnit: 4, viewportMargin: 50,
       autoCloseBrackets: true, matchBrackets: true,
-      extraKeys: { Tab: cm => cm.somethingSelected() ? cm.indentSelection("add") : cm.execCommand("insertSoftTab"),
+      hintOptions: { hint: wordHint, completeSingle: false }, search: { bottom: true },  // find bar at the bottom: top one hides line 1
+      extraKeys: { "Ctrl-Space": "autocomplete", "Ctrl-H": "replace", Tab: cm => cm.somethingSelected() ? cm.indentSelection("add") : cm.execCommand("insertSoftTab"),
                    "Shift-Tab": cm => cm.indentSelection("subtract"), Backspace: smartBackspace,
                    "Ctrl-Enter": () => go("run"), "Ctrl-'": () => go("submit"),
                    "Cmd-Enter": () => go("run"), "Cmd-'": () => go("submit") } })
   : { getValue: () => $("#code").value, setValue: v => ($("#code").value = v), on() {}, refresh() {} };  // CDN unreachable
 editor.on("change", () => state.cur && store.set("draft:" + state.cur.id, editor.getValue()));
+
+// Ctrl-Space: words already in your code first, then Python keywords and builtins (the mode's "hintWords").
+function wordHint(cm, opts) {
+  const r = CodeMirror.hint.anyword(cm, opts), prefix = cm.getRange(r.from, r.to);
+  const py = (cm.getHelper(r.from, "hintWords") || []).filter(w => w.startsWith(prefix) && w !== prefix && !r.list.includes(w));
+  return { ...r, list: [...r.list, ...py.sort()] };
+}
 
 // Backspace in leading spaces: a blank line deeper than Python's indent snaps back to it, else it joins the line above;
 // a line with code loses one indent level.
@@ -605,22 +629,33 @@ function smartBackspace(cm) {
   cm.replaceRange("", { line, ch: ch - ((ch - 1) % 4 + 1) }, { line, ch });
 }
 
+// Error marks: tint the line and underline the spot, with Python's message as the tooltip.
+// r = {line, col, end, msg} (1-based, col/end optional); no line just clears. `code` is what the marks describe.
+let errMarks = [], errMarkedFor = null;
+function markError(r, code) {
+  if (!window.CodeMirror) return;
+  errMarks.forEach(m => m.clear ? m.clear() : editor.removeLineClass(m, "background", "cm-err-line"));
+  errMarks = [];
+  errMarkedFor = code;
+  if (!r.line) return;
+  const line = Math.min(r.line, editor.lineCount()) - 1, text = editor.getLine(line), len = text.length;
+  const col = r.col || text.search(/\S|$/) + 1;  // no column (a crash): underline from the first non-space
+  const from = Math.max(0, Math.min(col - 1, len - 1)), to = r.end > col ? Math.min(r.end - 1, len) : len;
+  errMarks.push(editor.addLineClass(line, "background", "cm-err-line"),
+                editor.markText({ line, ch: from }, { line, ch: Math.max(to, from + 1) }, { className: "cm-err", attributes: { title: r.msg } }));
+}
+
 // Live syntax check: the server only compiles the code (never runs it) and returns the first SyntaxError.
 if (window.CodeMirror) {
-  let timer, marks = [];
+  let timer;
   editor.on("change", () => { clearTimeout(timer); timer = setTimeout(checkSyntax, 800); });
   async function checkSyntax() {
     if (!state.cur) return;
     const code = editor.getValue();
     const r = await api("/api/check", { id: state.cur.id, code }).catch(() => ({}));
     if (code !== editor.getValue()) return;  // stale: you typed while it was checking
-    marks.forEach(m => m.clear ? m.clear() : editor.removeLineClass(m, "background", "cm-err-line"));
-    marks = [];
-    if (!r.line) return;
-    const line = Math.min(r.line, editor.lineCount()) - 1, len = editor.getLine(line).length;
-    const from = Math.max(0, Math.min((r.col || 1) - 1, len - 1)), to = r.end > r.col ? Math.min(r.end - 1, len) : len;
-    marks.push(editor.addLineClass(line, "background", "cm-err-line"),
-               editor.markText({ line, ch: from }, { line, ch: Math.max(to, from + 1) }, { className: "cm-err", attributes: { title: r.msg } }));
+    if (!r.line && code === errMarkedFor) return;  // keep a crash mark from Run until the code changes
+    markError(r, code);
   }
 }
 
@@ -1088,8 +1123,12 @@ async function go(kind) {
   $("#run").disabled = $("#submit").disabled = $("#customRun").disabled = true;
   $("#result").innerHTML = `<div class="empty"><span class="spinner"></span>${{ run: "Running examples", submit: "Judging all tests", custom: "Running your input" }[kind]}…</div>`;
   try {
-    const r = await api("/api/" + kind, { id: state.cur.id, code: editor.getValue(), input: $("#customIn").value });
+    const code = editor.getValue();
+    const r = await api("/api/" + kind, { id: state.cur.id, code, input: $("#customIn").value });
     renderResult(r, kind);
+    // The runner hides its own frames, so the last solution.py frame is the line in your code that crashed.
+    const crash = [...(r.error || "").matchAll(/File "solution\.py", line (\d+)/g)].pop();
+    if (crash && code === editor.getValue()) markError({ line: +crash[1], msg: r.error.trim().split("\n").pop() }, code);
     if (kind === "submit") {
       await loadList();
       if (r.verdict === "Accepted") {
