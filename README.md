@@ -36,7 +36,7 @@
 - **Test** runs your code on your own input (one JSON value per line) and compares it with the reference answer.
 - **Review queue:** a first solve schedules a re-solve in 3 days, then 7, 21 and 60; a miss brings it back tomorrow.
 - **Notes** under each problem save automatically; **My notes** in the sidebar shows them all.
-- **Progress travels with the repo:** code in `solutions/<id>.py`, solved status in `progress.json`, the review schedule in `reviews.json`, and notes in `notes.json`.
+- **Your data stays local:** code in `data/solutions/<id>.py`, solved status in `data/progress.json`, the review schedule in `data/reviews.json`, and notes in `data/notes.json`. The `data/` folder is git-ignored.
 
 ## How it works
 

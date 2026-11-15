@@ -15,10 +15,12 @@ import problems as P
 PORT = 8000
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RUNNER = os.path.join(ROOT, "runner.py")
-SOLUTIONS = os.path.join(ROOT, "solutions")
-PROGRESS = os.path.join(ROOT, "progress.json")
-REVIEWS = os.path.join(ROOT, "reviews.json")  # id -> {"step": k, "due": "YYYY-MM-DD"}
-NOTES = os.path.join(ROOT, "notes.json")  # id -> your note text
+DATA = os.path.join(ROOT, "data")  # your own code, progress, reviews and notes (git-ignored)
+SOLUTIONS = os.path.join(DATA, "solutions")
+PROGRESS = os.path.join(DATA, "progress.json")
+REVIEWS = os.path.join(DATA, "reviews.json")  # id -> {"step": k, "due": "YYYY-MM-DD"}
+NOTES = os.path.join(DATA, "notes.json")  # id -> your note text
+os.makedirs(SOLUTIONS, exist_ok=True)  # also creates data/, which save_json needs on a fresh clone
 REVIEW_DAYS = [3, 7, 21, 60]  # spaced-repetition gaps after each successful re-solve
 ALLOWED_HOSTS = {f"localhost:{PORT}", f"127.0.0.1:{PORT}"}
 # python.exe (not pythonw.exe) so the runner's output pipe works when the server itself runs windowless
