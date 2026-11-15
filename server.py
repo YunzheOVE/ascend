@@ -20,8 +20,10 @@ SOLUTIONS = os.path.join(DATA, "solutions")
 PROGRESS = os.path.join(DATA, "progress.json")
 REVIEWS = os.path.join(DATA, "reviews.json")  # id -> {"step": k, "due": "YYYY-MM-DD"}
 NOTES = os.path.join(DATA, "notes.json")  # id -> your note text
+SOLVES = os.path.join(DATA, "solves.json")  # id -> [{"date", "min", "hint"}] for each accepted submit
 os.makedirs(SOLUTIONS, exist_ok=True)  # also creates data/, which save_json needs on a fresh clone
 REVIEW_DAYS = [3, 7, 21, 60]  # spaced-repetition gaps after each successful re-solve
+SLOW_MIN = 30  # a solve slower than this, or one where you opened a hint, brings the review back tomorrow
 ALLOWED_HOSTS = {f"localhost:{PORT}", f"127.0.0.1:{PORT}"}
 # python.exe (not pythonw.exe) so the runner's output pipe works when the server itself runs windowless
 PYTHON = sys.executable.replace("pythonw.exe", "python.exe")
@@ -57,13 +59,19 @@ def ref_code(p):
     return "class Solution:\n" + inspect.getsource(p.ref).replace("    def ref(", f"    def {p.func}(self, ", 1)
 
 
-def schedule_review(pid, accepted, first_solve):
-    """Spaced repetition: first solve -> due in 3 days; each on-time re-solve pushes it further; a miss resets it."""
+def schedule_review(pid, accepted, first_solve, minutes=None, hinted=False):
+    """Spaced repetition: first solve -> due in 3 days; each on-time re-solve pushes it further; a miss resets it.
+    An accepted solve that needed a hint or took over SLOW_MIN minutes comes back tomorrow without moving up a step."""
     today = date.today()
     reviews = load_json(REVIEWS)
     r = reviews.get(pid)
+    why = " and ".join((["you opened a hint"] if hinted else []) +
+                       ([f"it took {minutes} min"] if minutes is not None and minutes > SLOW_MIN else []))
     note = ""
-    if r is None:
+    if accepted and why:  # also re-queues a mastered problem, and pulls an early re-solve forward
+        reviews[pid] = {"step": r["step"] if r else 0, "due": (today + timedelta(1)).isoformat()}
+        note = f"Since {why}, " + ("it comes back tomorrow at the same review step." if r else "it's in your review queue for tomorrow.")
+    elif r is None:
         if accepted and first_solve:
             reviews[pid] = {"step": 0, "due": (today + timedelta(REVIEW_DAYS[0])).isoformat()}
             note = f"Added to your review queue: solve it again in {REVIEW_DAYS[0]} days."
@@ -80,7 +88,9 @@ def schedule_review(pid, accepted, first_solve):
             reviews[pid] = {"step": 0, "due": (today + timedelta(1)).isoformat()}
             note = "Review missed: it comes back tomorrow."
     save_json(REVIEWS, reviews)
-    return note
+    if accepted and minutes is not None:
+        note = f"Solved in {minutes} min{' with a hint' if hinted else ''}. {note}"
+    return note.strip()
 
 
 def parse_custom_input(p, text):
@@ -226,7 +236,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.reply(200, {"id": p.id, "title": p.title, "difficulty": p.difficulty, "statement": p.statement,
                                  "examples": exs, "hint": p.hint, "code": saved_code(p), "starter": P.starter(p),
                                  "params": P.params(p), "sample": sample, "note": load_json(NOTES).get(p.id, ""),
-                                 "due": load_json(REVIEWS).get(p.id, {}).get("due", "")})
+                                 "due": load_json(REVIEWS).get(p.id, {}).get("due", ""),
+                                 "lastSolve": (load_json(SOLVES).get(p.id) or [None])[-1]})
             return
         if path.startswith("/api/solution/"):
             if p := self.problem(path.rsplit("/", 1)[1]):
@@ -282,13 +293,20 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/submit":
             res = judge(code, p, tests(p), stop_on_wrong=True)
             accepted = res["verdict"] == "Accepted"
+            secs = body.get("seconds")  # time on the problem, measured by the page; ignored unless it's sane
+            minutes = round(secs / 60) if isinstance(secs, (int, float)) and 0 <= secs < 86400 else None
+            hinted = body.get("hinted") is True
             with _lock:
                 prog = load_progress()
                 first_solve = accepted and prog.get(p.id) != "solved"
                 if prog.get(p.id) != "solved":
                     prog[p.id] = "solved" if accepted else "attempted"
                     save_json(PROGRESS, prog)
-                res["review"] = schedule_review(p.id, accepted, first_solve)
+                if accepted:
+                    solves = load_json(SOLVES)
+                    solves.setdefault(p.id, []).append({"date": date.today().isoformat(), "min": minutes, "hint": hinted})
+                    save_json(SOLVES, solves)
+                res["review"] = schedule_review(p.id, accepted, first_solve, minutes, hinted)
             return self.reply(200, res)
         self.reply(404, {"error": "not found"})
 

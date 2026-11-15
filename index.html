@@ -175,6 +175,9 @@
   .due-tag { margin-left:8px; padding:1px 7px; border-radius:99px; background:var(--amber-soft); color:var(--amber); font-size:11px; font-weight:600; vertical-align:2px; }
   .review-banner { display:flex; align-items:center; gap:10px; margin:0 0 16px; padding:10px 12px; border-radius:10px; background:var(--amber-soft); color:var(--text); font-size:14px; }
   .review-banner svg.i { color:var(--amber); flex:none; } .review-banner span { flex:1; } .review-banner .btn { height:30px; font-size:13px; }
+  .review-banner.mock { background:var(--accent-soft); } .review-banner.mock svg.i { color:var(--accent); }
+  /* mock interview: hide everything that names the topic until you're Accepted (or reveal it) */
+  body.mock #desc details, body.mock #desc h1 .star, body.mock #crumbSeq, body.mock #prev, body.mock #next { display:none !important; }
   .review-note { display:flex; align-items:center; gap:8px; margin:-4px 0 12px; color:var(--amber); font-size:13px; }
   .notes-box { margin-top:22px; }
   .notes-box label { display:block; margin-bottom:6px; font-size:14px; font-weight:600; }
@@ -196,7 +199,7 @@
 
   /* roadmap page: topic tree (absolutely placed nodes over an svg of curved edges) */
   #roadPage { padding-top:18px; }
-  #weekSeg { margin-top:20px; }
+  #viewSeg { margin-top:20px; }
   .tree-legend { display:flex; flex-wrap:wrap; gap:16px; margin-top:12px; font-size:12px; color:var(--muted); }
   .tree-legend span::before { content:""; display:inline-block; width:10px; height:10px; margin-right:6px; border-radius:3px; border:1.5px solid var(--k, var(--border-strong)); vertical-align:-1px; }
   .k-dp { --k:#8b5cf6; } .k-gr { --k:#0d9488; } .k-mt { --k:#ea580c; }
@@ -204,7 +207,6 @@
   .tree { position:relative; margin:0 auto; }
   .tree-edges { position:absolute; inset:0; pointer-events:none; }
   .tree-edges path { fill:none; stroke:var(--border-strong); stroke-width:1.5; transition:opacity .25s; }
-  .tree-edges path.dim { opacity:.25; }
   .tnode { --ink:var(--k, var(--muted)); --band:color-mix(in srgb, var(--ink) 11%, var(--surface));
     position:absolute; width:132px; height:116px; display:flex; flex-direction:column; padding:0; border:1px solid var(--k, var(--border-strong)); border-radius:12px;
     background:var(--surface); color:var(--text); text-align:left; box-shadow:var(--shadow); transition:transform .15s, opacity .25s, box-shadow .15s; }
@@ -220,9 +222,6 @@
   .tnode .mini { flex:1; }
   .tnode .tc { font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; }
   .tnode.done { --k:var(--green); }
-  .tnode.dim { opacity:.3; }
-  .tnode.hit { box-shadow:0 0 0 2px var(--accent); }
-  .tnode .wb { position:absolute; top:-10px; right:-8px; min-width:20px; height:20px; padding:0 6px; display:grid; place-items:center; border-radius:99px; background:var(--accent); color:var(--on-accent); font-size:11px; font-weight:600; }
   .topic-dialog { width:min(860px, 100%); }
   .topic-meta { padding:12px 16px; border-bottom:1px solid var(--border); color:var(--muted); font-size:13px; }
   #topicBody .plist, #seqBody .plist { max-height:min(540px, 62vh); overflow:auto; border:0; border-radius:0; box-shadow:none; }
@@ -479,7 +478,8 @@
       <path d="M9.5 20L16 13l6.5 7" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       ascend</a>
     <button class="side-cta" id="sideRandom" title="Open a random unsolved problem"><svg class="i"><use href="#i-shuffle"/></svg><span>Random unsolved</span></button>
-    <nav class="side-nav" aria-label="Pages"><a href="#/roadmap" id="navRoadmap"><svg class="i"><use href="#i-tree"/></svg>Roadmap</a></nav>
+    <nav class="side-nav" aria-label="Pages"><a href="#/roadmap" id="navRoadmap"><svg class="i"><use href="#i-tree"/></svg>Roadmap</a>
+      <button id="sideMock" title="A random unsolved Medium from the 4-week plan, topic hidden, 45-minute timer"><svg class="i"><use href="#i-clock"/></svg>Mock interview</button></nav>
     <nav class="side-nav" id="sideNav" aria-label="Filter by status">
       <button data-status="all"><svg class="i"><use href="#i-grid"/></svg>All problems<span class="cnt"></span></button>
       <button data-status="unsolved"><svg class="i"><use href="#i-circle"/></svg>Unsolved<span class="cnt"></span></button>
@@ -518,8 +518,8 @@
     </div>
     <div class="home-inner" id="roadPage" hidden>
       <h1 class="page-title">Roadmap</h1>
-      <p class="page-sub">Every topic is a usaco.guide module, in a suggested order; follow the arrows down. Click a topic for its problems, or pick a week to see what it covers.</p>
-      <div class="lvl" id="weekSeg" role="group" aria-label="Highlight a week of the 4-week plan"></div>
+      <p class="page-sub">Every topic is a usaco.guide module, in a suggested order; follow the arrows down. Click a topic for its problems, or switch to the 4-week plan to see only its core interview problems.</p>
+      <div class="lvl" id="viewSeg" role="group" aria-label="Roadmap view"></div>
       <div class="tree-legend"><span>Core</span><span class="k-gr">Graphs</span><span class="k-dp">DP by type</span><span class="k-mt">Math</span></div>
       <div class="tree-wrap"><div class="tree" id="tree"></div></div>
       <div class="section-label">4-week plan · the core interview patterns <span class="rm-count" id="roadmapCount"></span></div>
@@ -810,7 +810,16 @@ const KIND = { graphs: "gr", trees: "gr", bfs: "gr", dsu: "gr", topo: "gr", dijk
 const kindOf = n => /\bDP\b/.test(n.title) ? "dp" : KIND[n.id] || "";
 const DIFF = { Easy: 0, Medium: 1, Hard: 2 };
 const topicItems = n => state.list.filter(p => n.modules.includes(p.module)).sort((a, b) => DIFF[a.difficulty] - DIFF[b.difficulty]);
-ui.week = -1;
+// Roadmap view: every problem (default), or only the 4-week plan's, so the tree matches the plan list below.
+ui.plan = false;
+const viewItems = n => { if (!ui.plan) return topicItems(n); const ids = new Set(state.roadmap.flatMap(w => w.ids)); return topicItems(n).filter(p => ids.has(p.id)); };
+// In the plan view, topics with no plan problems are hidden; an arrow from a hidden topic comes from its nearest shown ancestor.
+const viewTree = () => {
+  if (!ui.plan) return state.tree;
+  const keep = new Set(state.tree.filter(n => viewItems(n).length).map(n => n.id)), byId = Object.fromEntries(state.tree.map(n => [n.id, n]));
+  const up = id => keep.has(id) ? [id] : byId[id].after.flatMap(up);
+  return state.tree.filter(n => keep.has(n.id)).map(n => ({ ...n, after: [...new Set(n.after.flatMap(up))] }));
+};
 
 // One small drawing per topic (120 x 38) that shows the technique; class "f" = filled.
 const F = ' class="f"', DIM = ' opacity=".3"';
@@ -872,47 +881,41 @@ const TREE_ART = {
 function renderTree() {
   if (!state.tree) return;
   // Grid of lanes: each topic has a row and a column, so arrows run straight down a lane or along the gap between rows.
-  const NW = 132, NH = 116, CW = 150, RH = 150, R = 8, pos = {};
-  state.tree.forEach(n => (pos[n.id] = { x: n.col * CW + (CW - NW) / 2, y: n.row * RH + 4 }));
-  const W = (Math.max(...state.tree.map(n => n.col)) + 1) * CW, H = (Math.max(...state.tree.map(n => n.row)) + 1) * RH;
-  const week = state.roadmap[ui.week], inWeek = {};
-  if (week) {
-    const nodeOf = Object.fromEntries(state.tree.flatMap(n => n.modules.map(m => [m, n.id])));
-    week.ids.forEach(id => { const p = state.list.find(x => x.id === id); if (p) inWeek[nodeOf[p.module]] = (inWeek[nodeOf[p.module]] || 0) + 1; });
-  }
-  const edges = state.tree.flatMap(n => n.after.map(a => {
+  const NW = 132, NH = 116, CW = 150, RH = 150, R = 8, pos = {}, tree = viewTree();
+  tree.forEach(n => (pos[n.id] = { x: n.col * CW + (CW - NW) / 2, y: n.row * RH + 4 }));
+  const W = (Math.max(...tree.map(n => n.col)) + 1) * CW, H = (Math.max(...tree.map(n => n.row)) + 1) * RH;
+  const edges = tree.flatMap(n => n.after.map(a => {
     const s = pos[a], t = pos[n.id], x1 = s.x + NW / 2, y1 = s.y + NH, x2 = t.x + NW / 2, y2 = t.y, m = (y1 + y2) / 2, d = Math.sign(x2 - x1);
     const path = d ? `M${x1} ${y1}V${m - R}Q${x1} ${m} ${x1 + d * R} ${m}H${x2 - d * R}Q${x2} ${m} ${x2} ${m + R}V${y2}` : `M${x1} ${y1}V${y2}`;
-    return `<path${week && !(inWeek[a] && inWeek[n.id]) ? ` class="dim"` : ""} d="${path}"/>`;
+    return `<path d="${path}"/>`;
   }));
   $("#tree").style.width = W + "px";
   $("#tree").style.height = H + "px";
-  $("#tree").innerHTML = `<svg class="tree-edges" width="${W}" height="${H}" aria-hidden="true">${edges.join("")}</svg>` + state.tree.map(n => {
-    const items = topicItems(n), s = solvedOf(items), c = inWeek[n.id];
-    return `<button class="tnode k-${kindOf(n)}${s === items.length ? " done" : ""}${week ? (c ? " hit" : " dim") : ""}" data-node="${n.id}" style="left:${pos[n.id].x}px;top:${pos[n.id].y}px"
-      aria-label="${esc(n.title)}: ${s} of ${items.length} solved"><span class="art"><svg viewBox="0 0 120 38" aria-hidden="true">${TREE_ART[n.id] || ""}</svg></span>
-      <span class="bd"><b>${esc(n.title)}</b><span class="trow"><span class="mini"><i style="width:${100 * s / items.length}%"></i></span><span class="tc">${s} / ${items.length}</span></span></span>
-      ${c ? `<span class="wb" title="${c} of this week's problems">${c}</span>` : ""}</button>`;
+  $("#tree").innerHTML = `<svg class="tree-edges" width="${W}" height="${H}" aria-hidden="true">${edges.join("")}</svg>` + tree.map(n => {
+    const items = viewItems(n), s = solvedOf(items), c = items.length;
+    return `<button class="tnode k-${kindOf(n)}${c && s === c ? " done" : ""}" data-node="${n.id}" style="left:${pos[n.id].x}px;top:${pos[n.id].y}px"
+      aria-label="${esc(n.title)}: ${s} of ${c} solved"><span class="art"><svg viewBox="0 0 120 38" aria-hidden="true">${TREE_ART[n.id] || ""}</svg></span>
+      <span class="bd"><b>${esc(n.title)}</b><span class="trow"><span class="mini"><i style="width:${c ? 100 * s / c : 0}%"></i></span><span class="tc">${s} / ${c}</span></span></span></button>`;
   }).join("");
-  $("#weekSeg").innerHTML = [-1, ...state.roadmap.keys()].map(w =>
-    `<button data-week="${w}" aria-pressed="${ui.week === w}">${w < 0 ? "Whole tree" : "Week " + (w + 1)}</button>`).join("");
+  const planSize = state.roadmap.reduce((s, w) => s + w.ids.length, 0);
+  $("#viewSeg").innerHTML = [[false, `All problems · ${state.list.length}`], [true, `4-week plan · ${planSize}`]].map(([plan, label]) =>
+    `<button data-plan="${plan}" aria-pressed="${ui.plan === plan}">${label}</button>`).join("");
+  $(".tree-legend .k-mt").hidden = !tree.some(n => kindOf(n) === "mt");
 }
 
 function openTopic(id) {
-  const n = state.tree.find(t => t.id === id), items = topicItems(n);
+  const n = viewTree().find(t => t.id === id), items = viewItems(n);
   const mods = [...new Map(items.map(p => [p.module, p.moduleName.replace(/^\w+: /, "")]))];
   const after = n.after.map(a => state.tree.find(t => t.id === a).title);
+  const scope = ui.plan ? "4-week plan · " : "";
   $("#topicTitle").textContent = n.title;
-  $("#topicBody").innerHTML = `<div class="topic-meta">${solvedOf(items)} of ${items.length} solved${after.length ? ` · after ${esc(after.join(", "))}` : ""} · usaco.guide:
+  $("#topicBody").innerHTML = `<div class="topic-meta">${scope}${solvedOf(items)} of ${items.length} solved${after.length ? ` · after ${esc(after.join(", "))}` : ""} · usaco.guide:
       ${mods.map(([m, name]) => `<a href="https://usaco.guide/${m}" target="_blank" rel="noopener">${esc(name)}</a>`).join(", ")}</div>
-    <div class="plist" data-seq="${esc(n.title)}">${items.map((p, k) => prowHtml(p, k, "#" + p.n)).join("")}</div>`;
+    <div class="plist" data-seq="${esc(scope + n.title)}">${items.map((p, k) => prowHtml(p, k, "#" + p.n)).join("")}</div>`;
   $("#topicView").hidden = false;
 }
 $("#tree").onclick = e => { const b = e.target.closest("[data-node]"); if (b) openTopic(b.dataset.node); };
-$("#weekSeg").onclick = e => {
-  const b = e.target.closest("[data-week]");
-  if (b) { ui.week = ui.week === +b.dataset.week ? -1 : +b.dataset.week; renderTree(); }
-};
+$("#viewSeg").onclick = e => { const b = e.target.closest("[data-plan]"); if (b) { ui.plan = b.dataset.plan === "true"; renderTree(); } };
 $("#topicView").onclick = e => { if (e.target.id === "topicView" || e.target.closest(".prow")) $("#topicView").hidden = true; };
 
 function renderHome() { renderSide(); renderFilters(); renderList(); }
@@ -954,6 +957,7 @@ function renderPalette() {
   const q = $("#palInput").value.trim().toLowerCase();
   const actions = [
     { label: "Random unsolved problem", icon: "shuffle", run: randomUnsolved },
+    { label: "Mock interview (topic hidden, 45 min)", icon: "clock", run: startMock },
     { label: "Toggle light / dark theme", icon: "moon", run: toggleTheme },
     { label: "Go to all problems", icon: "grid", run: () => (location.hash = "#/") },
   ].filter(a => !q || a.label.toLowerCase().includes(q));
@@ -1054,16 +1058,49 @@ function updateCrumb() {
   $("#crumbBackLbl").textContent = road ? "Roadmap" : "Problems";
 }
 
+// Solve clock: time this tab was visible on the problem since you opened it, and whether you opened a hint.
+// Sent with each submit so a slow or hinted solve comes back for review sooner.
+// shortcut: idle time with the tab visible still counts, and a reload restarts the clock; track typing activity if that skews reviews.
+const clock = { id: null, ms: 0, since: 0, hint: false };
+const clockMs = () => clock.ms + (clock.since ? Date.now() - clock.since : 0);
+const resetClock = id => Object.assign(clock, { id, ms: 0, since: document.hidden ? 0 : Date.now(), hint: false });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { clock.ms = clockMs(); clock.since = 0; } else clock.since = Date.now();
+});
+
+// Mock interview: a random unsolved Medium from the 4-week plan, with a 45-minute countdown and the topic hidden
+// (hints, study material, the star, the list chip) until you're Accepted or press Reveal topic.
+function startMock() {
+  const plan = new Set(state.roadmap.flatMap(w => w.ids)), inPlan = state.list.filter(p => plan.has(p.id) && p.id !== state.cur?.id);
+  const pools = [inPlan.filter(p => p.status !== "solved" && p.difficulty === "Medium"), inPlan.filter(p => p.status !== "solved"), inPlan.filter(p => p.difficulty === "Medium")];
+  const from = pools.find(x => x.length), p = from[Math.floor(Math.random() * from.length)];
+  state.mock = { id: p.id, started: false };
+  location.hash = "#/p/" + p.id;
+}
+function revealMock(byHint) {
+  if (!state.mock || state.mock.id !== state.cur?.id) return;
+  if (byHint) clock.hint = true;
+  document.body.classList.remove("mock");
+  const topic = state.list.find(x => x.id === state.cur.id)?.topic;
+  $("#mockBanner span").innerHTML = `<b>Topic: ${esc(topic)}.</b> ${byHint ? "Revealed early, so this counts as using a hint." : "Hints below are open now."}`;
+  $("#mockReveal").hidden = true;
+  state.mock = null;
+}
+
 async function openProblem(id) {
   const p = await api("/api/problems/" + id);
   if (p.error) return (location.hash = "#/");
   if (state.cur?.id !== p.id) stopTimer();
+  if (clock.id !== p.id) resetClock(p.id);
   state.cur = p;
   store.set("last", p.id);
-  const reviewDue = p.due && p.due <= today();
+  const reviewDue = p.due && p.due <= today(), mock = state.mock?.id === p.id, last = p.lastSolve;
+  document.body.classList.toggle("mock", mock);
   $("#desc").innerHTML = `
     <h1>${esc(p.title)}${(s => s ? ` <span class="star" title="Starred on usaco.guide: ${esc(s)}">${icon("star")}</span>` : "")(state.list.find(x => x.id === p.id)?.starred)}</h1>
-    <div class="sub"><span class="pill ${p.difficulty}">${p.difficulty}</span>${p.due && !reviewDue ? `<span class="tag">Next review ${esc(p.due)}</span>` : ""}</div>
+    <div class="sub"><span class="pill ${p.difficulty}">${p.difficulty}</span>${p.due && !reviewDue ? `<span class="tag">Next review ${esc(p.due)}</span>` : ""}${last?.min != null ? `<span class="tag">Last solve ${last.min} min${last.hint ? " · hint" : ""}</span>` : ""}</div>
+    ${mock ? `<div class="review-banner mock" id="mockBanner">${icon("clock")}<span><b>Mock interview.</b> The topic and hints stay hidden until you're Accepted. Say your approach out loud before you code.</span>
+      <button class="btn" id="mockReveal">Reveal topic</button></div>` : ""}
     ${reviewDue ? `<div class="review-banner">${icon("clock")}<span><b>Review due.</b> Solve it again from scratch, without looking at your old code.</span>
       <button class="btn" id="reviewFresh">Clear editor</button></div>` : ""}
     ${p.statement}
@@ -1078,6 +1115,11 @@ async function openProblem(id) {
   $("#sol").addEventListener("toggle", async e => {
     if (e.target.open) e.target.querySelector("pre").textContent = (await api("/api/solution/" + p.id)).code;
   }, { once: true });
+  $("#desc").querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => { if (d.open) clock.hint = true; }));
+  if (mock) {
+    $("#mockReveal").onclick = () => revealMock(true);
+    if (!state.mock.started) { state.mock.started = true; startTimer(45 * 60e3); }
+  }
   let noteTimer;
   $("#noteIn").addEventListener("input", e => {  // autosave after a short pause in typing
     clearTimeout(noteTimer);
@@ -1124,7 +1166,8 @@ async function go(kind) {
   $("#result").innerHTML = `<div class="empty"><span class="spinner"></span>${{ run: "Running examples", submit: "Judging all tests", custom: "Running your input" }[kind]}…</div>`;
   try {
     const code = editor.getValue();
-    const r = await api("/api/" + kind, { id: state.cur.id, code, input: $("#customIn").value });
+    const r = await api("/api/" + kind, { id: state.cur.id, code, input: $("#customIn").value,
+                                          seconds: Math.round(clockMs() / 1000), hinted: clock.hint });
     renderResult(r, kind);
     // The runner hides its own frames, so the last solution.py frame is the line in your code that crashed.
     const crash = [...(r.error || "").matchAll(/File "solution\.py", line (\d+)/g)].pop();
@@ -1134,6 +1177,9 @@ async function go(kind) {
       if (r.verdict === "Accepted") {
         celebrate($("#submit"));
         toast(`Accepted · ${solvedOf(state.list)} of ${state.list.length} solved`);
+        if (state.mock?.id === state.cur.id && timer.state === "running") $("#tMain").click();  // pause: shows the time you had left
+        revealMock(false);
+        resetClock(state.cur.id);  // the next attempt is timed from now
       }
     }
   } catch (e) {
@@ -1249,11 +1295,13 @@ function toggleTheme() {
   store.set("theme", document.documentElement.dataset.theme);
 }
 $("#random").onclick = $("#sideRandom").onclick = randomUnsolved;
+$("#sideMock").onclick = startMock;
 $("#theme").onclick = $("#sideTheme").onclick = toggleTheme;
 
 // ---------- routing: #/ is home, #/p/<id> is a problem ----------
 function route() {
   const id = (location.hash.match(/^#\/p\/(\w+)/) || [])[1], view = id ? "ws" : "home";
+  if (state.mock && state.mock.id !== id) { state.mock = null; document.body.classList.remove("mock"); }  // leaving ends the mock
   if (document.body.dataset.view !== view) {  // replay the entry animation only when the view changes
     const el = $("#" + view);
     el.classList.remove("view-enter"); void el.offsetWidth; el.classList.add("view-enter");

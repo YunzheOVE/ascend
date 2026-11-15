@@ -24,19 +24,24 @@
 <p align="center"><em>Personal project for SWE interview practice. Not affiliated with usaco.guide.</em></p>
 
 <p align="center">
-  <img src=".github/readme/problems.png" alt="The problem list: a sidebar with progress by difficulty, and a four-week roadmap of problems tagged by topic and difficulty" width="900" />
+  <img src=".github/readme/problems.png" alt="The problem list: a sidebar with progress by difficulty, and every problem tagged by topic, level and difficulty" width="900" />
+</p>
+
+<p align="center">
+  <img src=".github/readme/roadmap.png" alt="The roadmap: usaco.guide topics as a tree of arrows, with a switch between all 199 problems and the 4-week plan" width="900" />
 </p>
 
 ## Overview
 
 - **Run** your `class Solution` on the examples, or **Submit** it against ~30 hidden tests, including large inputs (n ≈ 10⁵) where an O(n²) solution won't finish in the 2 s limit.
-- **Roadmap:** a NeetCode-style tree of usaco.guide topics, with DP split by type (knapsack, grid, LIS, range, bitmask, digit, tree), plus a 4-week plan of the core interview patterns. Picking a week lights up the topics it covers.
+- **Roadmap:** a NeetCode-style tree of usaco.guide topics, with DP split by type (knapsack, grid, LIS, range, bitmask, digit, tree), plus a 4-week plan of the core interview patterns. Switch the tree to **4-week plan** to see only the plan's 58 problems.
 - Search, difficulty filters, and a random unsolved pick.
 - **Hints and references:** each problem has a hidden pattern hint, a link to its usaco.guide module, and a spoiler solution.
 - **Test** runs your code on your own input (one JSON value per line) and compares it with the reference answer.
-- **Review queue:** a first solve schedules a re-solve in 3 days, then 7, 21 and 60; a miss brings it back tomorrow.
+- **Mock interview:** a random unsolved Medium from the 4-week plan with a 45-minute countdown. The topic and hints stay hidden until you're Accepted, so you practice spotting the pattern yourself.
+- **Review queue:** a first solve schedules a re-solve in 3 days, then 7, 21 and 60; a miss brings it back tomorrow. So does a solve where you opened a hint or took over 30 minutes, without moving it up a step.
 - **Notes** under each problem save automatically; **My notes** in the sidebar shows them all.
-- **Your data stays local:** code in `data/solutions/<id>.py`, solved status in `data/progress.json`, the review schedule in `data/reviews.json`, and notes in `data/notes.json`. The `data/` folder is git-ignored.
+- **Your data stays local:** code in `data/solutions/<id>.py`, solved status in `data/progress.json`, the review schedule in `data/reviews.json`, solve times in `data/solves.json`, and notes in `data/notes.json`. The `data/` folder is git-ignored.
 
 ## How it works
 

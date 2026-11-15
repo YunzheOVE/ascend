@@ -4,7 +4,7 @@ A running list of usaco.guide problems worth importing, in batches. usaco.guide 
 CSES, AtCoder, Codeforces and USACO problems; each problem here is modeled on one of those originals,
 with its own statement and hidden tests. Only problems whose pattern shows up in SWE interviews make the list.
 
-**Status:** ✅ imported · 🔜 next batch · 📋 backlog · 🧗 stretch (contest/olympiad level; now imported into the **Stretch** group, except the six left out below) · ⛔ out of scope
+**Status:** ✅ imported · 📋 backlog · 🧗 stretch (contest/olympiad level; now imported into the **Stretch** group, except the six left out below) · ⛔ out of scope
 
 In the tables below, every 📋 import, 📋 later and 🧗 stretch row has since been imported (batches 4–7), apart from the
 six problems that need new judge features.
@@ -31,7 +31,7 @@ Lottery and AtCoder Erasing Vertices (non-integer answers), and CF Take a Guess 
 Problems with more than one correct answer (Packet Route, Hotel Desk) define a `check(args, out, expected)`
 validator in `problems.py` instead of being compared to the reference output exactly.
 
-## Batch 4 🔜: warm-ups for the Hard problems
+## Batch 4 ✅: warm-ups for the Hard problems
 
 Each one is the plain Medium pattern, placed just before its Hard problem so the twist is the only new idea.
 
@@ -157,19 +157,19 @@ imported even when it overlaps NeetCode 150.
 | Binary Search on a Sorted Array | USACO Counting Haybales (count points in ranges with bisect) | 📋 **new candidate** |
 | Binary Search | CF Maximum Median (binary search on the answer) | 📋 **new candidate** |
 | Custom Comparators | USACO Rectangular Pasture · CF Static Range Queries | 🧗 stretch (coordinate compression) |
-| Greedy with Sorting | CSES Movie Festival | 🔜 Batch 4 |
+| Greedy with Sorting | CSES Movie Festival | ✅ Batch 4 |
 | | CF Studying Algorithms | 📋 import (easy sort + greedy) |
 | Priority Queues | CSES Room Allocation | ✅ Hotel Desk |
 | Graph Traversal | CSES Building Roads · CSES Building Teams | ✅ Rewiring the Lab · Two Teams |
 | Flood Fill | CSES Counting Rooms | 📋 import (overlaps NeetCode: Number of Islands) |
-| Intro to Trees | CSES Subordinates | 🔜 Batch 4 |
+| Intro to Trees | CSES Subordinates | ✅ Batch 4 |
 | Functional Graphs | CF Badge · CF Cooperative Game (cycle finding) | 📋 import (overlaps NeetCode: Linked List Cycle, Find the Duplicate; Cooperative Game is interactive, so adapt it to a function) |
 | Intro to Bitwise | CF Take a Guess (interactive) | 🧗 stretch (adapt: pass the hidden array's pair sums in, return the k-th smallest) |
 | Intro DP | (none) | |
 | Knapsack | CSES Dice Combinations | 📋 import (overlaps NeetCode: Climbing Stairs) |
 | Paths on Grids | CSES Grid Paths | ✅ Treasure Walk |
 | | LC Longest Common Subsequence | 📋 import (overlaps NeetCode: LCS) |
-| LIS | CSES Increasing Subsequence | 🔜 Batch 4 |
+| LIS | CSES Increasing Subsequence | ✅ Batch 4 |
 | | Baltic OI PCB | 🧗 stretch |
 | Bitmask DP | CSES Hamiltonian Flights (count paths over visited-sets) · AtCoder Close Group | 📋 **new candidate** (Batch 5) |
 | Range DP | SAPO Space Jazz | 🧗 stretch (Coin Line Duel covers the easier range DP) |
@@ -178,7 +178,7 @@ imported even when it overlaps NeetCode 150.
 | Unweighted Shortest Paths | CSES Message Route | ✅ Packet Route |
 | | Baltic OI Tracks in the Snow (0-1 BFS) | ✅ Demolition Path |
 | DSU | YS Union Find | 📋 import (plain union-find warm-up) |
-| Topological Sort | CSES Course Schedule | 🔜 Batch 4 |
+| Topological Sort | CSES Course Schedule | ✅ Batch 4 |
 | | CSES Round Trip II (find a directed cycle and return it) | 📋 **new candidate** |
 | | CSES Longest Flight Route | 📋 later |
 | Shortest Paths | CSES Shortest Routes I | 📋 import (overlaps NeetCode: Network Delay Time) |
@@ -188,7 +188,7 @@ imported even when it overlaps NeetCode 150.
 | Stacks | CSES Nearest Smaller Values | 📋 import (overlaps NeetCode: Daily Temperatures) |
 | Sliding Window | CSES Playlist | ✅ Playlist Variety |
 | | LC Sliding Window Maximum | 📋 import (overlaps NeetCode: Sliding Window Maximum) |
-| Point Update Range Sum | CSES Dynamic Range Sum Queries | 🔜 Batch 4 |
+| Point Update Range Sum | CSES Dynamic Range Sum Queries | ✅ Batch 4 |
 | | CSES Dynamic Range Minimum Queries (segment tree) | 📋 **new candidate** (pair with Batch 4's Fenwick tree) |
 | | SPOJ Inversion Counting | ✅ Later Underdogs |
 | LCA with Euler Tour | CSES Company Queries II | 📋 Batch 5 |

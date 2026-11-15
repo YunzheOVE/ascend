@@ -10597,7 +10597,7 @@ TREE = [
     dict(id="twoptr", row=2, col=1, title="Two Pointers", after=["sorting"], modules=["silver/two-pointers"]),
     dict(id="binsearch", row=2, col=3, title="Binary Search", after=["sorting"],
          modules=["silver/binary-search", "silver/binary-search-sorted-array", "gold/ternary-search"]),
-    dict(id="heaps", row=2, col=6, title="Heaps & Sorted Sets", after=["sorting"], modules=["silver/priority-queues", "gold/intro-sorted-sets"]),
+    dict(id="heaps", row=2, col=4, title="Heaps & Sorted Sets", after=["sorting"], modules=["silver/priority-queues", "gold/intro-sorted-sets"]),
     dict(id="stack", row=3, col=0, title="Monotonic Stack", after=["prefix"], modules=["gold/stacks"]),
     dict(id="rangeq", row=4, col=0, title="Range Queries", after=["stack"], modules=["gold/PURS"]),
     dict(id="window", row=3, col=1, title="Sliding Window", after=["twoptr"], modules=["gold/sliding-window"]),
