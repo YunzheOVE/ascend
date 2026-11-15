@@ -46,7 +46,7 @@
 
 ## Run it
 
-Requires Python 3. No packages to install.
+Requires Python 3. No packages to install. Clone the repo, then start it below. Your solutions, progress and notes save into [`data/`](data/README.md), which git ignores, so they stay yours and `git pull` won't conflict with them.
 
 **Double-click `launch.pyw`** (or a desktop shortcut to it). It starts the judge in the background if it isn't already running and opens http://localhost:8000. The judge keeps running until you sign out; after a `git pull` that changes `server.py` or `problems.py`, end `pythonw.exe` in Task Manager and launch again.
 

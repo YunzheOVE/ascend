@@ -3,4 +3,5 @@ __pycache__/
 .claude/
 
 # Your own solutions, progress, review schedule and notes
-data/
+data/*
+!data/README.md
