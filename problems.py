@@ -26,11 +26,15 @@ def problem(cls):
 
 
 def starter(p):
+    if getattr(p, "number", None) == 59:
+        return "class Solution:\n    def serialize(self, root):\n        pass\n\n    def deserialize(self, data):\n        pass\n"
     sig = str(inspect.signature(p.ref))
     return f"class Solution:\n    def {p.func}(self, {sig[1:]}:\n        pass\n"
 
 
 def params(p):
+    if getattr(p, "number", None) == 30:
+        return ["values", "pos"]  # the judge connects the tail before calling hasCycle(head)
     return list(inspect.signature(p.ref).parameters)
 
 
@@ -10627,7 +10631,11 @@ def module_of(p):
     return p.hint["url"].split("usaco.guide/")[-1].split("#")[0]
 
 
+from nc.base import install
+
+NEETCODE = install(problem, PROBLEMS, GROUPS, module_of)
 BY_ID = {p.id: p for p in PROBLEMS}
+assert len(BY_ID) == len(PROBLEMS)
 assert sorted(sum(GROUPS.values(), [])) == sorted(BY_ID), "every problem must be in exactly one group"
 _mods = [m for n in TREE for m in n["modules"]]
 assert len(_mods) == len(set(_mods)) and {module_of(p) for p in PROBLEMS} == set(_mods), "TREE must cover every module once"
@@ -10651,7 +10659,8 @@ if __name__ == "__main__":
         rng = random.Random("check" + p.id)
         small = list(p.examples) + list(getattr(p, "edges", [])) + [p.gen(rng, False) for _ in range(300)]
         for args in small:
-            r, b = p.ref(*args), p.brute(*args)
+            from copy import deepcopy
+            r, b = p.ref(*deepcopy(args)), p.brute(*deepcopy(args))
             if hasattr(p, "check"):  # several valid answers: each must be accepted against the other
                 assert p.check(args, r, b) is True and p.check(args, b, r) is True, (p.id, args, r, b)
             else:

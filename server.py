@@ -1,4 +1,5 @@
 """Local judge. Run `python server.py` and open http://localhost:8000"""
+import csv
 import inspect
 import json
 import os
@@ -22,6 +23,12 @@ REVIEWS = os.path.join(DATA, "reviews.json")  # id -> {"step": k, "due": "YYYY-M
 NOTES = os.path.join(DATA, "notes.json")  # id -> your note text
 SOLVES = os.path.join(DATA, "solves.json")  # id -> [{"date", "min", "hint"}] for each accepted submit
 os.makedirs(SOLUTIONS, exist_ok=True)  # also creates data/, which save_json needs on a fresh clone
+with open(os.path.join(ROOT, "curriculum", "local.tsv"), encoding="utf8") as catalog:
+    CURRICULUM = {row["id"]: dict(row, rank=i, stage=int(row["stage"]),
+                                 requires=[] if row["prerequisites"] == "-" else row["prerequisites"].split(","))
+                  for i, row in enumerate(csv.DictReader(catalog, delimiter="\t"))}
+
+# Keep unversioned reviews on their original interval sequence.
 REVIEW_DAYS = [3, 7, 21, 60]  # spaced-repetition gaps after each successful re-solve
 SLOW_MIN = 30  # a solve slower than this, or one where you opened a hint, brings the review back tomorrow
 ALLOWED_HOSTS = {f"localhost:{PORT}", f"127.0.0.1:{PORT}"}
@@ -56,15 +63,19 @@ def load_progress():
 
 
 def ref_code(p):
+    if hasattr(p, "implementation"):
+        from nc.base import solution
+        return solution(p)
     return "class Solution:\n" + inspect.getsource(p.ref).replace("    def ref(", f"    def {p.func}(self, ", 1)
 
 
-def schedule_review(pid, accepted, first_solve, minutes=None, hinted=False):
-    """Spaced repetition: first solve -> due in 3 days; each on-time re-solve pushes it further; a miss resets it.
+def schedule_review(pid, accepted, first_solve, minutes=None, hinted=False, intervals=None):
+    """Advance a due review or start a new schedule. Preserve existing schedules.
     An accepted solve that needed a hint or took over SLOW_MIN minutes comes back tomorrow without moving up a step."""
     today = date.today()
     reviews = load_json(REVIEWS)
     r = reviews.get(pid)
+    days = r.get("days", REVIEW_DAYS) if r else (intervals or REVIEW_DAYS)
     why = " and ".join((["you opened a hint"] if hinted else []) +
                        ([f"it took {minutes} min"] if minutes is not None and minutes > SLOW_MIN else []))
     note = ""
@@ -73,20 +84,22 @@ def schedule_review(pid, accepted, first_solve, minutes=None, hinted=False):
         note = f"Since {why}, " + ("it comes back tomorrow at the same review step." if r else "it's in your review queue for tomorrow.")
     elif r is None:
         if accepted and first_solve:
-            reviews[pid] = {"step": 0, "due": (today + timedelta(REVIEW_DAYS[0])).isoformat()}
-            note = f"Added to your review queue: solve it again in {REVIEW_DAYS[0]} days."
+            reviews[pid] = {"step": 0, "due": (today + timedelta(days[0])).isoformat()}
+            note = f"Added to your review queue: solve it again in {days[0]} days."
     elif date.fromisoformat(r["due"]) <= today:
         if accepted:
             step = r["step"] + 1
-            if step >= len(REVIEW_DAYS):
+            if step >= len(days):
                 del reviews[pid]
-                note = "Review complete: this one is mastered."
+                note = "Review sequence complete."
             else:
-                reviews[pid] = {"step": step, "due": (today + timedelta(REVIEW_DAYS[step])).isoformat()}
-                note = f"Review done. Next review in {REVIEW_DAYS[step]} days."
+                reviews[pid] = {"step": step, "due": (today + timedelta(days[step])).isoformat()}
+                note = f"Review done. Next review in {days[step]} days."
         else:
             reviews[pid] = {"step": 0, "due": (today + timedelta(1)).isoformat()}
             note = "Review missed: it comes back tomorrow."
+    if pid in reviews and days != REVIEW_DAYS:
+        reviews[pid]["days"] = days
     save_json(REVIEWS, reviews)
     if accepted and minutes is not None:
         note = f"Solved in {minutes} min{' with a hint' if hinted else ''}. {note}"
@@ -143,12 +156,19 @@ def judge(code, p, cases, stop_on_wrong, outs=None):
     with tempfile.TemporaryDirectory() as tmp:
         inp, logp = os.path.join(tmp, "in.json"), os.path.join(tmp, "stdout.txt")
         with open(inp, "w") as f:
-            json.dump({"code": code, "func": p.func, "tests": [a for a, _ in cases]}, f)
+            json.dump({"code": code, "func": p.func, "number": getattr(p, "number", None),
+                       "tests": [a for a, _ in cases]}, f)
         with open(logp, "w") as log:
             proc = subprocess.Popen([PYTHON, "-I", RUNNER, inp], stdout=subprocess.PIPE, stderr=log, text=True,
                                     creationflags=NO_WINDOW)
             lines = queue.Queue()
-            threading.Thread(target=lambda: [lines.put(l) for l in proc.stdout] + [lines.put(None)], daemon=True).start()
+            def read_output():
+                with proc.stdout:
+                    for line in proc.stdout:
+                        lines.put(line)
+                lines.put(None)
+            reader = threading.Thread(target=read_output, daemon=True)
+            reader.start()
 
             def get(timeout):
                 line = lines.get(timeout=timeout)
@@ -189,6 +209,7 @@ def judge(code, p, cases, stop_on_wrong, outs=None):
             finally:
                 proc.kill()
                 proc.wait()
+                reader.join(timeout=1)
         with open(logp, errors="replace") as f:
             res["stdout"] = f.read(4000)
     return res
@@ -211,14 +232,22 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
+        if path in ("/study.js", "/study.css"):
+            with open(os.path.join(ROOT, path[1:]), encoding="utf8") as f:
+                return self.reply(200, f.read(), "text/javascript" if path.endswith(".js") else "text/css")
         if path == "/":
             with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
                 return self.reply(200, f.read(), "text/html; charset=utf-8")
         if path == "/api/problems":
             prog, reviews, notes = load_progress(), load_json(REVIEWS), load_json(NOTES)
-            return self.reply(200, [{"id": p.id, "title": p.title, "difficulty": p.difficulty, "status": prog.get(p.id, ""),
+            study = load_json(os.path.join(DATA, "practice.json"))
+            solves = load_json(SOLVES)
+            return self.reply(200, [{**CURRICULUM[p.id], "practice": study.get(p.id, {}),
+                                     "lastSolve": (solves.get(p.id) or [None])[-1],
+                                     "original": not hasattr(p, "number"), "id": p.id, "title": p.title, "difficulty": p.difficulty, "status": prog.get(p.id, ""),
                                      "group": p.group, "division": p.hint["module"].split(":")[0],
                                      "module": P.module_of(p), "moduleName": p.hint["module"], "starred": P.STARRED.get(p.id, ""), "due": reviews.get(p.id, {}).get("due", ""),
+                                     "ncTitle": getattr(p, "nc_title", ""), "ncIndex": getattr(p, "nc_index", None),
                                      "hasNote": bool(notes.get(p.id, "").strip())}
                                     for p in P.PROBLEMS])
         if path == "/api/roadmap":
@@ -234,7 +263,8 @@ class Handler(BaseHTTPRequestHandler):
                 exs = [case_view(p, a, e, None, None) for a, e in tests(p)[:len(p.examples)]]
                 sample = "\n".join(json.dumps(a) for a in tests(p)[0][0])  # first example, in custom-input format
                 self.reply(200, {"id": p.id, "title": p.title, "difficulty": p.difficulty, "statement": p.statement,
-                                 "examples": exs, "hint": p.hint, "code": saved_code(p), "starter": P.starter(p),
+                                 "examples": exs, "hint": p.hint, "source": getattr(p, "source", None),
+                                 "code": saved_code(p), "starter": P.starter(p),
                                  "params": P.params(p), "sample": sample, "note": load_json(NOTES).get(p.id, ""),
                                  "due": load_json(REVIEWS).get(p.id, {}).get("due", ""),
                                  "lastSolve": (load_json(SOLVES).get(p.id) or [None])[-1]})
@@ -255,6 +285,16 @@ class Handler(BaseHTTPRequestHandler):
         p = self.problem(body.get("id"))
         if not p:
             return
+        study_path = os.path.join(DATA, "practice.json")
+        if self.path == "/api/preference":
+            field = body.get("field")
+            if field not in ("flagged", "skipped") or type(body.get("value")) is not bool:
+                return self.reply(400, {"error": "Invalid preference"})
+            with _lock:
+                study = load_json(study_path)
+                study.setdefault(p.id, {})[field] = body["value"]
+                save_json(study_path, study)
+            return self.reply(200, study[p.id])
         if self.path == "/api/notes":  # notes don't touch the saved code
             with _lock:
                 notes = load_json(NOTES)
@@ -273,9 +313,15 @@ class Handler(BaseHTTPRequestHandler):
             except (SyntaxError, ValueError) as e:  # SyntaxError includes IndentationError
                 return self.reply(200, {"line": getattr(e, "lineno", None), "col": getattr(e, "offset", None),
                                         "end": getattr(e, "end_offset", None), "msg": getattr(e, "msg", str(e))})
-        os.makedirs(SOLUTIONS, exist_ok=True)
-        with open(os.path.join(SOLUTIONS, p.id + ".py"), "w", encoding="utf-8") as f:
+        if self.path not in ("/api/save", "/api/submit", "/api/run", "/api/custom"):
+            return self.reply(404, {"error": "not found"})
+        retry = body.get("retry") is True
+        folder = os.path.join(DATA, "retries") if retry else SOLUTIONS
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, p.id + ".py"), "w", encoding="utf-8") as f:
             f.write(code)
+        if self.path == "/api/save":
+            return self.reply(200, {"saved": os.path.basename(folder) + "/" + p.id + ".py"})
         if self.path == "/api/run":
             return self.reply(200, judge(code, p, tests(p)[:len(p.examples)], stop_on_wrong=False))
         if self.path == "/api/custom":
@@ -306,7 +352,23 @@ class Handler(BaseHTTPRequestHandler):
                     solves = load_json(SOLVES)
                     solves.setdefault(p.id, []).append({"date": date.today().isoformat(), "min": minutes, "hint": hinted})
                     save_json(SOLVES, solves)
-                res["review"] = schedule_review(p.id, accepted, first_solve, minutes, hinted)
+                study = load_json(study_path)
+                item = study.setdefault(p.id, {})
+                item.update(skipped=False, misses=0 if accepted else item.get("misses", 0) + 1)
+                if not accepted:
+                    item["lastMiss"] = date.today().isoformat()
+                elif retry and not hinted and not first_solve and body.get("fresh") is True:
+                    prior = solves[p.id][:-1]
+                    if prior and prior[-1].get("date", "") < date.today().isoformat() and prior[-1].get("date"):
+                        item["recalled"] = date.today().isoformat()
+                        res["recalled"] = True
+                save_json(study_path, study)
+                intervals = body.get("intervals")
+                if not (isinstance(intervals, list) and len(intervals) == 3 and
+                        all(type(v) is int and 1 <= v <= 365 for v in intervals) and
+                        intervals == sorted(set(intervals))):
+                    intervals = [1, 3, 7]
+                res["review"] = schedule_review(p.id, accepted, first_solve, minutes, hinted, intervals)
             return self.reply(200, res)
         self.reply(404, {"error": "not found"})
 

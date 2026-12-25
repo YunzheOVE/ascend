@@ -1,0 +1,345 @@
+id	stage	priority	pattern	prerequisites	reason
+DistinctNumbers	1	Core	Set membership	-	Recognize when one record per value is enough.
+NCIsAnagram	1	Core	Frequency counting	-	Count symbols to compare strings independently of order.
+AssociativeArray	1	Core	Hash maps	-	Separate key lookup from updating a stored value.
+NCTwoIntegerSum	1	Core	Complement lookup	-	Find the complement before storing the current index.
+NCAnagramGroups	1	Core	Canonical keys	NCIsAnagram	Turn an entire group into one dictionary key.
+RangeSums	1	Core	Prefix sums	-	Subtract two cumulative totals to answer a range query.
+CountSubarrays	1	Core	Prefix frequencies	RangeSums,AssociativeArray	Count all earlier prefixes that complete the target even with negatives.
+BestStreak	1	Core	Maximum subarray	-	Decide whether to extend a run or restart at the current value.
+Attendance	1	Core	Difference array	RangeSums	Record changes at interval boundaries and reconstruct the totals once.
+NCProductsOfArrayDiscludingSelf	1	Core	Prefix and suffix products	-	Combine prefix and suffix products without division.
+NCLongestConsecutiveSequence	1	Core	Set membership	-	Find where a consecutive run starts to avoid repeated work.
+NCSingleNumber	1	Core	XOR cancellation	-	Use XOR cancellation to isolate one unmatched value.
+NCSpiralMatrix	1	Core	Boundary traversal	-	Shrink four boundaries without visiting a cell twice.
+FerrisWheel	2	Core	Opposing pointers	-	Decide when the heaviest remaining passenger must ride alone.
+ReadingMarathon	2	Core	Variable window	-	Explain why positive costs let the left boundary advance safely.
+GenreStretch	2	Core	Window frequencies	ReadingMarathon,AssociativeArray	Shrink until the distinct-value count is valid again.
+NCBinarySearch	2	Core	Exact search	-	Maintain a search interval that still contains every possible answer.
+LampPosts	2	Core	Binary search bounds	-	Distinguish the first included position from the first excluded one.
+NCIsPalindrome	2	Core	Opposing pointers	-	Move inward while skipping irrelevant characters.
+NCTwoIntegerSumIi	2	Core	Opposing pointers	NCIsPalindrome	Decide which end of a sorted pair can safely move.
+NCThreeIntegerSum	2	Core	Fixed anchor	NCTwoIntegerSumIi	Fix one number and suppress duplicate answers.
+NCMaxWaterContainer	2	Core	Greedy pointers	NCTwoIntegerSumIi	Explain why discarding the shorter side is safe.
+NCBuyAndSellCrypto	2	Core	Running minimum	-	Keep the best earlier buying price during one pass.
+NCLongestSubstringWithoutDuplicates	2	Core	Variable window	-	Repair a window as soon as it contains a repeated character.
+NCPermutationString	2	Core	Fixed window	NCIsAnagram	Track the counts of a fixed-length window.
+NCMinimumWindowWithCharacters	2	Core	Minimum window	NCLongestSubstringWithoutDuplicates	Shrink a valid window until one required count breaks.
+NCEatingBananas	2	Core	Answer search	NCBinarySearch	Convert a candidate speed into a yes-or-no test.
+NCFindTargetInRotatedSortedArray	2	Core	Rotated search	NCBinarySearch	Determine which half remains ordered after rotation.
+NCReverseALinkedList	3	Core	Rewiring	-	Preserve the next pointer before reversing a link.
+NCMergeTwoSortedLinkedLists	3	Core	Merging chains	NCReverseALinkedList	Attach the smaller head without losing either remaining chain.
+NCLinkedListCycleDetection	3	Core	Fast and slow pointers	NCReverseALinkedList	Explain how two speeds reveal a cycle.
+NCRemoveNodeFromEndOfLinkedList	3	Core	Pointer gaps	NCReverseALinkedList	Use the gap between pointers to count from the end.
+NCLruCache	3	Core	Recency tracking	NCReverseALinkedList	Combine fast lookup with recency updates and eviction.
+NCValidateParentheses	3	Core	Matching pairs	-	Match closing symbols with the latest unmatched opening.
+NCMinimumStack	3	Core	Stack augmentation	NCValidateParentheses	Store enough history to restore a minimum after a pop.
+NCDailyTemperatures	3	Core	Monotonic stack	NCValidateParentheses	Resolve pending indices when a warmer day arrives.
+WindowPeaks	3	Core	Monotonic deque	NCDailyTemperatures,ReadingMarathon	Remove expired indices at one end and dominated candidates at the other.
+NCDepthOfBinaryTree	4	Core	Tree height	-	Define the depth returned by one call, including the empty case.
+OrgChart	4	Core	Subtree aggregation	-	Define what each child returns before combining subtree sizes.
+NCInvertABinaryTree	4	Core	Recursive transformation	NCDepthOfBinaryTree	Practice changing a tree through two recursive calls.
+NCBinaryTreeDiameter	4	Core	Postorder aggregation	NCDepthOfBinaryTree	Distinguish the best complete path from the height a parent needs.
+NCSameBinaryTree	4	Core	Parallel traversal	NCDepthOfBinaryTree	Stop correctly when one or both nodes are absent.
+NCLevelOrderTraversalOfBinaryTree	4	Core	Level order	NCDepthOfBinaryTree	Separate one breadth-first level from the next.
+NCValidBinarySearchTree	4	Core	BST bounds	NCDepthOfBinaryTree	Carry ancestor bounds through a recursive call.
+NCKthSmallestIntegerInBst	4	Core	Inorder traversal	NCValidBinarySearchTree	Use the sorted order of an inorder traversal.
+NCImplementPrefixTree	4	Core	Prefix tree	-	Store shared prefixes while marking complete words separately.
+NCSubsets	5	Core	Include or skip	-	Trace the choice to include or skip one element.
+NCPermutations	5	Core	Permutation backtracking	NCSubsets	Restore a choice before trying the next unused element.
+BlockedQueens	5	Core	Constraint search	NCPermutations	Prune a partial placement as soon as a column or diagonal conflicts.
+NCCombinationTargetSum	5	Core	Choice reuse	NCSubsets	Control reuse by choosing the next starting index.
+NCSearchForWord	5	Core	Grid backtracking	NCSubsets	Mark a cell for one path and restore it on return.
+CountingRooms	6	Core	Flood fill	-	Mark an entire connected region before counting another.
+PacketRoute	6	Core	Unweighted BFS	-	Record the predecessor on first discovery to reconstruct a shortest path.
+TwoTeams	6	Core	Graph coloring	PacketRoute	Propagate opposite colors and identify a contradiction.
+UnionQueries	6	Core	Union-find	-	Track which nodes share a representative as edges arrive.
+CoursePlanner	6	Core	Topological sort	PacketRoute	Release a course only when its last prerequisite clears.
+ShortestRoutes	6	Core	Dijkstra	PacketRoute	Choose the cheapest pending distance when hop count no longer suffices.
+NCCloneGraph	6	Core	Graph copying	-	Remember the copy of each vertex before following cycles.
+NCCountConnectedComponents	6	Core	Connected components	-	Restart a traversal for each unseen component.
+NCRottingFruit	6	Core	Multi-source BFS	CountingRooms	Advance all sources together and detect unreachable cells.
+NCCourseSchedule	6	Core	Cycle detection	NCCountConnectedComponents	Identify when dependencies prevent progress.
+FilmFestival	7	Core	Interval scheduling	-	Explain why the earliest finish preserves future options.
+PeakOccupancy	7	Core	Sweep line	-	Order simultaneous departures and arrivals to allow room reuse.
+HotelDesk	7	Core	Heap allocation	PeakOccupancy	Track the earliest available room while retaining assignment IDs.
+Deadlines	7	Core	Greedy heap	-	Remove the longest selected job when a deadline becomes impossible.
+NCKthLargestIntegerInAStream	7	Core	Bounded heap	-	Keep just enough large values to answer the next query.
+NCKClosestPointsToOrigin	7	Core	Top k	NCKthLargestIntegerInAStream	Rank records by a derived distance instead of raw value.
+NCJumpGame	7	Core	Reachability	-	Prove that the farthest reachable index summarizes earlier jumps.
+NCMergeIntervals	7	Core	Interval merging	-	Sort intervals and maintain the endpoint of the active merge.
+NCClimbingStairs	8	Core	Counting DP	-	Derive a recurrence by considering the final step.
+NCHouseRobber	8	Core	Take or skip	NCClimbingStairs	Compare taking and skipping one value before writing code.
+RisingPrices	8	Core	Subsequence tails	LampPosts	Keep the smallest possible end for each achievable length.
+ChangeCombinations	8	Core	Combination DP	NCClimbingStairs	Choose loop order so each multiset contributes once.
+NCDecodeWays	8	Core	Prefix decoding	NCClimbingStairs	Decide whether one or two characters can finish a valid decoding.
+NCCoinChange	8	Core	Minimum-cost DP	NCClimbingStairs	Minimize the number of choices and handle unreachable totals.
+Bookshop	8	Core	0/1 knapsack	NCCoinChange	Traverse budgets backward to prevent using one item twice.
+OfficeParty	8	Core	Tree DP	OrgChart,Bookshop	Return separate take and skip values to encode the parent constraint.
+NCWordBreak	8	Core	Prefix segmentation	NCClimbingStairs	Track which prefixes can be split into dictionary words.
+NCPartitionEqualSubsetSum	8	Core	Subset reachability	NCHouseRobber	Update reachable sums without using the same number twice.
+NCCountPaths	8	Core	Grid DP	NCClimbingStairs	Build a grid state from its two incoming directions.
+CommonThread	8	Core	Prefix-pair DP	NCCountPaths	Decide whether to match characters or drop one prefix endpoint.
+NCEditDistance	8	Core	Edit distance	CommonThread	Translate insertion, deletion and replacement into neighboring cells.
+TwoGifts	1	Reinforcement	Complement lookup	NCTwoIntegerSum	Practice the complement lookup variation with a different input or output rule.
+RectangleSums	1	Reinforcement	Introduction to Prefix Sums	RangeSums	Extend prefix inclusion-exclusion to two dimensions.
+FairStretches	1	Reinforcement	Introduction to Prefix Sums	CountSubarrays	Transform digits into a zero-sum count.
+DivisibleStreaks	1	Reinforcement	More on Prefix Sums	CountSubarrays	Group prefixes by remainder instead of exact value.
+EvenDigits	1	Reinforcement	Intro to Bitwise Operators	CountSubarrays	Encode parity with a small bit mask.
+BlockGame	1	Reinforcement	Simulation	AssociativeArray	Compare per-letter counts across alternatives.
+WhereAmI	1	Reinforcement	Introduction to Sets & Maps	DistinctNumbers	Test uniqueness of substrings with a set.
+DontBeLast	1	Reinforcement	Introduction to Sets & Maps	AssociativeArray	Practice grouping totals and handling ties.
+GenomeClues	1	Reinforcement	Basic Complete Search	DistinctNumbers	Compare sets at each position.
+NCDuplicateInteger	1	Reinforcement	Arrays & Hashing	-	Additional practice in arrays & hashing with Contains Duplicate.
+NCTopKElementsInList	1	Reinforcement	Arrays & Hashing	-	Additional practice in arrays & hashing with Top K Frequent Elements.
+NCStringEncodeAndDecode	1	Reinforcement	Arrays & Hashing	-	Additional practice in arrays & hashing with Encode and Decode Strings.
+NCValidSudoku	1	Reinforcement	Arrays & Hashing	-	Additional practice in arrays & hashing with Valid Sudoku.
+NCNumberOfOneBits	1	Reinforcement	Bit Manipulation	-	Additional practice in bit manipulation with Number of 1 Bits.
+NCCountingBits	1	Reinforcement	Bit Manipulation	-	Additional practice in bit manipulation with Counting Bits.
+NCReverseBits	1	Reinforcement	Bit Manipulation	-	Additional practice in bit manipulation with Reverse Bits.
+NCMissingNumber	1	Reinforcement	Bit Manipulation	-	Additional practice in bit manipulation with Missing Number.
+NCReverseInteger	1	Reinforcement	Bit Manipulation	-	Additional practice in bit manipulation with Reverse Integer.
+NCRotateMatrix	1	Reinforcement	Math & Geometry	-	Additional practice in math & geometry with Rotate Image.
+NCSetZeroesInMatrix	1	Reinforcement	Math & Geometry	-	Additional practice in math & geometry with Set Matrix Zeroes.
+NCNonCyclicalNumber	1	Reinforcement	Math & Geometry	-	Additional practice in math & geometry with Happy Number.
+NCPlusOne	1	Reinforcement	Math & Geometry	-	Additional practice in math & geometry with Plus One.
+NCPowXN	1	Reinforcement	Math & Geometry	-	Additional practice in math & geometry with Pow(x, n).
+NCMultiplyStrings	1	Reinforcement	Math & Geometry	-	Additional practice in math & geometry with Multiply Strings.
+ThreeGifts	2	Reinforcement	Fixed anchor	NCThreeIntegerSum	Practice the fixed anchor variation with a different input or output rule.
+AnagramWindows	2	Reinforcement	Fixed window	NCPermutationString	Practice the fixed window variation with a different input or output rule.
+BakeryOvens	2	Reinforcement	Answer search	NCEatingBananas	Practice the answer search variation with a different input or output rule.
+TwoShowcases	2	Reinforcement	Two Pointers	ReadingMarathon	Combine two disjoint valid windows.
+MedianBoost	2	Reinforcement	Binary Search	NCEatingBananas	Change the feasibility check to a median budget.
+ReadingPlan	2	Reinforcement	Binary Search	NCEatingBananas	Pack consecutive items greedily inside a feasibility test.
+SkiTrail	6	Reinforcement	Flood Fill	NCEatingBananas,CountingRooms	Replace arithmetic feasibility with grid reachability.
+EqualHeights	2	Reinforcement	Optimizing Unimodal Functions	LampPosts	Compare adjacent costs to search a convex objective.
+NCTrappingRainWater	2	Reinforcement	Two Pointers	-	Additional practice in two pointers with Trapping Rain Water.
+NCLongestRepeatingSubstringWithReplacement	2	Reinforcement	Sliding Window	-	Additional practice in sliding window with Longest Repeating Character Replacement.
+NCSearch2dMatrix	2	Reinforcement	Binary Search	-	Additional practice in binary search with Search a 2D Matrix.
+NCFindMinimumInRotatedSortedArray	2	Reinforcement	Binary Search	-	Additional practice in binary search with Find Minimum in Rotated Sorted Array.
+NCTimeBasedKeyValueStore	2	Reinforcement	Binary Search	-	Additional practice in binary search with Time Based Key Value Store.
+PreviousCheaper	3	Reinforcement	Monotonic stack	NCDailyTemperatures	Practice the monotonic stack variation with a different input or output rule.
+StableReadings	3	Reinforcement	Sliding Window	WindowPeaks	Maintain minimum and maximum deques together.
+SumOfMinimums	3	Reinforcement	Stacks	NCDailyTemperatures	Assign each subarray minimum a single owner when ties occur.
+TeamStrength	3	Reinforcement	Stacks	NCDailyTemperatures	Translate smaller neighbors into a span for each height.
+NCReorderLinkedList	3	Reinforcement	Linked List	-	Additional practice in linked list with Reorder List.
+NCCopyLinkedListWithRandomPointer	3	Reinforcement	Linked List	-	Additional practice in linked list with Copy List With Random Pointer.
+NCAddTwoNumbers	3	Reinforcement	Linked List	-	Additional practice in linked list with Add Two Numbers.
+NCFindDuplicateInteger	3	Reinforcement	Linked List	-	Additional practice in linked list with Find the Duplicate Number.
+NCMergeKSortedLinkedLists	3	Reinforcement	Linked List	-	Additional practice in linked list with Merge K Sorted Lists.
+NCEvaluateReversePolishNotation	3	Reinforcement	Stack	-	Additional practice in stack with Evaluate Reverse Polish Notation.
+NCCarFleet	3	Reinforcement	Stack	-	Additional practice in stack with Car Fleet.
+NCLargestRectangleInHistogram	3	Reinforcement	Stack	-	Additional practice in stack with Largest Rectangle in Histogram.
+NetworkSpan	4	Reinforcement	Tree diameter	NCBinaryTreeDiameter	Practice the tree diameter variation with a different input or output rule.
+FlowerBeds	4	Reinforcement	Introduction to Tree Algorithms	OrgChart	Relate the needed colors to local branching.
+FarthestFromEach	4	Reinforcement	DP on Trees - Solving For All Roots	NCBinaryTreeDiameter	Reuse diameter endpoints for every node.
+CourierDistances	4	Reinforcement	LCA with Euler Tour	OrgChart	Precompute ancestors for repeated distance queries.
+FastPower	4	Reinforcement	Modular Arithmetic	-	Practice halving an exponent and combining the result.
+NCBalancedBinaryTree	4	Reinforcement	Trees	-	Additional practice in trees with Balanced Binary Tree.
+NCSubtreeOfABinaryTree	4	Reinforcement	Trees	-	Additional practice in trees with Subtree of Another Tree.
+NCLowestCommonAncestorInBinarySearchTree	4	Reinforcement	Trees	-	Additional practice in trees with Lowest Common Ancestor of a Binary Search Tree.
+NCBinaryTreeRightSideView	4	Reinforcement	Trees	-	Additional practice in trees with Binary Tree Right Side View.
+NCCountGoodNodesInBinaryTree	4	Reinforcement	Trees	-	Additional practice in trees with Count Good Nodes in Binary Tree.
+NCBinaryTreeFromPreorderAndInorderTraversal	4	Reinforcement	Trees	-	Additional practice in trees with Construct Binary Tree from Preorder and Inorder Traversal.
+NCBinaryTreeMaximumPathSum	4	Reinforcement	Trees	-	Additional practice in trees with Binary Tree Maximum Path Sum.
+NCDesignWordSearchDataStructure	4	Reinforcement	Tries	-	Additional practice in tries with Design Add and Search Words Data Structure.
+AllArrangements	5	Reinforcement	Permutation backtracking	NCPermutations	Practice the permutation backtracking variation with a different input or output rule.
+ShellGame	5	Reinforcement	Simulation	-	Warm up by enumerating possible initial states.
+MaxDistance	5	Reinforcement	Basic Complete Search	-	Practice enumerating pairs exactly once.
+LivestockLineup	5	Reinforcement	Complete Search with Recursion	NCPermutations	Filter arrangements with adjacency requirements.
+CoolingPlan	5	Reinforcement	Complete Search with Recursion	NCPermutations	Switch from ordering choices to selecting a subset.
+NCCombinationTargetSumIi	5	Reinforcement	Backtracking	-	Additional practice in backtracking with Combination Sum II.
+NCSubsetsIi	5	Reinforcement	Backtracking	-	Additional practice in backtracking with Subsets II.
+NCGenerateParentheses	5	Reinforcement	Backtracking	-	Additional practice in backtracking with Generate Parentheses.
+NCPalindromePartitioning	5	Reinforcement	Backtracking	-	Additional practice in backtracking with Palindrome Partitioning.
+NCCombinationsOfAPhoneNumber	5	Reinforcement	Backtracking	-	Additional practice in backtracking with Letter Combinations of a Phone Number.
+NCNQueens	5	Reinforcement	Backtracking	-	Additional practice in backtracking with N Queens.
+NearestCharger	6	Reinforcement	Multi-source BFS	NCRottingFruit	Practice the multi-source bfs variation with a different input or output rule.
+IceRegions	6	Reinforcement	Flood Fill	CountingRooms	Accumulate area and perimeter during traversal.
+Rewiring	6	Reinforcement	Graph Traversal	UnionQueries	Translate the component count into a rewiring cost.
+RadioRelay	6	Reinforcement	Graph Traversal	CountingRooms	Distinguish one-way reachability from undirected components.
+RouteAudit	6	Reinforcement	Graph Traversal	PacketRoute	Repeat reachability on reversed edges.
+MergeAccounts	6	Reinforcement	Disjoint Set Union	UnionQueries,AssociativeArray	Join records by a shared key.
+GrowingKingdom	6	Reinforcement	Disjoint Set Union	UnionQueries	Update component statistics after each union.
+CableNetwork	6	Reinforcement	Minimum Spanning Trees	UnionQueries	Sort edges and reject cycles when building a spanning tree.
+RoundTrip	6	Reinforcement	Topological Sort	CoursePlanner	Use active DFS states to recover an actual cycle.
+MazeRunner	6	Reinforcement	Shortest Paths with Unweighted Edges	PacketRoute,CountingRooms	Reconstruct directions on a grid.
+AllPairsRoutes	6	Reinforcement	Shortest Paths with Non-Negative Edge Weights	ShortestRoutes	Compare single-source paths with all-pairs relaxation.
+FastestRoutes	6	Reinforcement	Shortest Paths with Non-Negative Edge Weights	ShortestRoutes	Count ties during shortest-path relaxation.
+BreakWalls	6	Reinforcement	Shortest Paths with Unweighted Edges	ShortestRoutes	Specialize the frontier to two possible edge costs.
+TravelVoucher	6	Reinforcement	Shortest Paths with Non-Negative Edge Weights	ShortestRoutes	Carry one additional state for discount use.
+NCMaxAreaOfIsland	6	Reinforcement	Graphs	-	Additional practice in graphs with Max Area of Island.
+NCIslandsAndTreasure	6	Reinforcement	Graphs	-	Additional practice in graphs with Walls and Gates.
+NCPacificAtlanticWaterFlow	6	Reinforcement	Graphs	-	Additional practice in graphs with Pacific Atlantic Water Flow.
+NCSurroundedRegions	6	Reinforcement	Graphs	-	Additional practice in graphs with Surrounded Regions.
+NCValidTree	6	Reinforcement	Graphs	-	Additional practice in graphs with Graph Valid Tree.
+NCRedundantConnection	6	Reinforcement	Graphs	-	Additional practice in graphs with Redundant Connection.
+NCWordLadder	6	Reinforcement	Graphs	-	Additional practice in graphs with Word Ladder.
+NCNetworkDelayTime	6	Reinforcement	Advanced Graphs	-	Additional practice in advanced graphs with Network Delay Time.
+NCMinCostToConnectPoints	6	Reinforcement	Advanced Graphs	-	Additional practice in advanced graphs with Min Cost to Connect All Points.
+NCSwimInRisingWater	6	Reinforcement	Advanced Graphs	-	Additional practice in advanced graphs with Swim in Rising Water.
+NCCheapestFlightPath	6	Reinforcement	Advanced Graphs	-	Additional practice in advanced graphs with Cheapest Flights Within K Stops.
+StudyPlan	7	Reinforcement	Greedy Algorithms with Sorting	-	Warm up by sorting choices by cost.
+AssignmentRush	7	Reinforcement	Greedy Algorithms with Sorting	FilmFestival	Justify the order by exchanging adjacent tasks.
+MountainSkyline	7	Reinforcement	Custom Comparators and Coordinate Compression	FilmFestival	Break ties carefully when sorting nested intervals.
+TastingLine	7	Reinforcement	Priority Queues	HotelDesk	Separate the arrival stream from the waiting queue.
+ScreeningRooms	7	Reinforcement	More Operations on Sorted Sets	FilmFestival	Schedule on multiple resources.
+FencePainting	7	Reinforcement	Rectangle Geometry	-	Practice subtracting the overlap of two intervals.
+MadScientist	7	Reinforcement	Introduction to Greedy	-	Recognize each mismatch run as one operation.
+NCLastStoneWeight	7	Reinforcement	Heap / Priority Queue	-	Additional practice in heap / priority queue with Last Stone Weight.
+NCKthLargestElementInAnArray	7	Reinforcement	Heap / Priority Queue	-	Additional practice in heap / priority queue with Kth Largest Element in an Array.
+NCTaskScheduling	7	Reinforcement	Heap / Priority Queue	-	Additional practice in heap / priority queue with Task Scheduler.
+NCFindMedianInADataStream	7	Reinforcement	Heap / Priority Queue	-	Additional practice in heap / priority queue with Find Median From Data Stream.
+NCJumpGameIi	7	Reinforcement	Greedy	-	Additional practice in greedy with Jump Game II.
+NCGasStation	7	Reinforcement	Greedy	-	Additional practice in greedy with Gas Station.
+NCHandOfStraights	7	Reinforcement	Greedy	-	Additional practice in greedy with Hand of Straights.
+NCMergeTripletsToFormTarget	7	Reinforcement	Greedy	-	Additional practice in greedy with Merge Triplets to Form Target Triplet.
+NCPartitionLabels	7	Reinforcement	Greedy	-	Additional practice in greedy with Partition Labels.
+NCValidParenthesisString	7	Reinforcement	Greedy	-	Additional practice in greedy with Valid Parenthesis String.
+NCInsertNewInterval	7	Reinforcement	Intervals	-	Additional practice in intervals with Insert Interval.
+NCNonOverlappingIntervals	7	Reinforcement	Intervals	-	Additional practice in intervals with Non Overlapping Intervals.
+NCMeetingSchedule	7	Reinforcement	Intervals	-	Additional practice in intervals with Meeting Rooms.
+NCMeetingScheduleIi	7	Reinforcement	Intervals	-	Additional practice in intervals with Meeting Rooms II.
+DiceSums	8	Reinforcement	Counting DP	NCClimbingStairs	Practice the counting dp variation with a different input or output rule.
+FewestCoins	8	Reinforcement	Minimum-cost DP	NCCoinChange	Practice the minimum-cost dp variation with a different input or output rule.
+TugOfWar	8	Reinforcement	Subset reachability	NCPartitionEqualSubsetSum	Practice the subset reachability variation with a different input or output rule.
+TreasureWalk	8	Reinforcement	Grid DP	NCCountPaths	Practice the grid dp variation with a different input or output rule.
+TypoFixer	8	Reinforcement	Edit distance	NCEditDistance	Practice the edit distance variation with a different input or output rule.
+GameRoutes	8	Reinforcement	Topological Sort	CoursePlanner,NCClimbingStairs	Accumulate path counts in dependency order.
+LongestFlight	8	Reinforcement	Topological Sort	CoursePlanner,NCCountPaths	Reconstruct a longest path on a DAG.
+ProjectTime	8	Reinforcement	Topological Sort	CoursePlanner	Propagate earliest finish times through dependencies.
+OrderedChange	8	Reinforcement	Knapsack DP	ChangeCombinations	Reverse loop order to count ordered sequences.
+CoinLineDuel	8	Reinforcement	Range DP	CommonThread	Define the score difference for a shrinking interval.
+NestingBoxes	8	Reinforcement	Longest Increasing Subsequence	RisingPrices	Sort equal widths carefully before finding a subsequence.
+ContractPicker	8	Reinforcement	Binary Search)	FilmFestival,LampPosts	Combine scheduling with a search for the previous compatible job.
+NCMinCostClimbingStairs	8	Reinforcement	1-D Dynamic Programming	-	Additional practice in 1-d dynamic programming with Min Cost Climbing Stairs.
+NCHouseRobberIi	8	Reinforcement	1-D Dynamic Programming	-	Additional practice in 1-d dynamic programming with House Robber II.
+NCLongestPalindromicSubstring	8	Reinforcement	1-D Dynamic Programming	-	Additional practice in 1-d dynamic programming with Longest Palindromic Substring.
+NCPalindromicSubstrings	8	Reinforcement	1-D Dynamic Programming	-	Additional practice in 1-d dynamic programming with Palindromic Substrings.
+NCMaximumProductSubarray	8	Reinforcement	1-D Dynamic Programming	-	Additional practice in 1-d dynamic programming with Maximum Product Subarray.
+NCLongestIncreasingSubsequence	8	Reinforcement	1-D Dynamic Programming	-	Additional practice in 1-d dynamic programming with Longest Increasing Subsequence.
+NCBuyAndSellCryptoWithCooldown	8	Reinforcement	2-D Dynamic Programming	-	Additional practice in 2-d dynamic programming with Best Time to Buy and Sell Stock with Cooldown.
+NCCoinChangeIi	8	Reinforcement	2-D Dynamic Programming	-	Additional practice in 2-d dynamic programming with Coin Change II.
+NCTargetSum	8	Reinforcement	2-D Dynamic Programming	-	Additional practice in 2-d dynamic programming with Target Sum.
+NCInterleavingString	8	Reinforcement	2-D Dynamic Programming	-	Additional practice in 2-d dynamic programming with Interleaving String.
+NCLongestIncreasingPathInMatrix	8	Reinforcement	2-D Dynamic Programming	-	Additional practice in 2-d dynamic programming with Longest Increasing Path in a Matrix.
+NCCountSubsequences	8	Reinforcement	2-D Dynamic Programming	-	Additional practice in 2-d dynamic programming with Distinct Subsequences.
+ScenicRun	1	Extra	Range counting	-	Adds specialized transformations beyond basic prefix queries.
+LayeredUpdates	1	Extra	Range counting	-	Adds specialized transformations beyond basic prefix queries.
+PaintLayers	1	Extra	Range counting	-	Adds specialized transformations beyond basic prefix queries.
+PrefixSetEquality	1	Extra	Range counting	-	Adds specialized transformations beyond basic prefix queries.
+StaticRangeQueries	1	Extra	Range counting	-	Adds specialized transformations beyond basic prefix queries.
+RectangularPasture	1	Extra	Range counting	-	Adds specialized transformations beyond basic prefix queries.
+ZeroTriples	1	Extra	Range counting	-	Adds specialized transformations beyond basic prefix queries.
+BestSubsequence	1	Extra	Range counting	-	Adds specialized transformations beyond basic prefix queries.
+DivisorCounts	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+BinomialQueries	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+TotientQueries	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+DistributingApples	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+Derangements	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+ArrangementCount	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+PrimeMultiples	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+BestPairGcd	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+ExponentTower	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+PermutationRounds	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+NonCoprimePairs	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+MaxGcdBySize	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+SegmentComponents	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+GcdSum	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+DivisorSumPower	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+DivisorAnalysis	1	Extra	Number theory and counting	-	Depends on a specialized arithmetic identity or counting argument.
+MixingMilk	1	Extra	Simulation	-	Adds bookkeeping after the basic array scan.
+SpeedingTicket	1	Extra	Simulation	-	Adds bookkeeping after the basic array scan.
+BubbleSortStats	1	Extra	Simulation	-	Adds bookkeeping after the basic array scan.
+OutOfPlace	1	Extra	Simulation	-	Adds bookkeeping after the basic array scan.
+OddOneOut	1	Extra	String algorithms	-	Uses a specialized string comparison technique.
+SmallestRotation	1	Extra	String algorithms	-	Uses a specialized string comparison technique.
+NCSumOfTwoIntegers	1	Extra	Bit Manipulation	-	Advanced exercise in bit manipulation with Sum of Two Integers.
+NCCountSquares	1	Extra	Math & Geometry	-	Advanced exercise in math & geometry with Detect Squares.
+SkylineTowers	2	Extra	Ordered search	-	Adds a problem-specific objective to boundary search.
+HaybaleDistribution	2	Extra	Ordered search	-	Adds a problem-specific objective to boundary search.
+WindyVoyage	2	Extra	Ordered search	-	Adds a problem-specific objective to boundary search.
+ResidueAlign	2	Extra	Ordered search	-	Adds a problem-specific objective to boundary search.
+CowCheckups	2	Extra	Split and scan	-	Adds a specialized geometric or reversal argument.
+SplittingField	2	Extra	Split and scan	-	Adds a specialized geometric or reversal argument.
+NCMedianOfTwoSortedArrays	2	Extra	Binary Search	-	Advanced exercise in binary search with Median of Two Sorted Arrays.
+StreetLights	3	Extra	Dynamic queries	-	Requires specialized update machinery beyond basic stacks and queues.
+LiveScoreboard	3	Extra	Dynamic queries	-	Requires specialized update machinery beyond basic stacks and queues.
+BulkDiscounts	3	Extra	Dynamic queries	-	Requires specialized update machinery beyond basic stacks and queues.
+PriceTracker	3	Extra	Dynamic queries	-	Requires specialized update machinery beyond basic stacks and queues.
+SmallerAfter	3	Extra	Dynamic queries	-	Requires specialized update machinery beyond basic stacks and queues.
+DistinctQueries	3	Extra	Dynamic queries	-	Requires specialized update machinery beyond basic stacks and queues.
+BitRuns	3	Extra	Dynamic queries	-	Requires specialized update machinery beyond basic stacks and queues.
+SnowBoots	3	Extra	Dynamic queries	-	Requires specialized update machinery beyond basic stacks and queues.
+QueueComposite	3	Extra	Dynamic queries	-	Requires specialized update machinery beyond basic stacks and queues.
+NCReverseNodesInKGroup	3	Extra	Linked List	-	Advanced exercise in linked list with Reverse Nodes in K Group.
+TasteRoute	4	Extra	Tree extensions	-	Combines tree traversal with path processing or a second optimization.
+TreeMatching	4	Extra	Tree extensions	-	Combines tree traversal with path processing or a second optimization.
+SumDistances	4	Extra	Tree extensions	-	Combines tree traversal with path processing or a second optimization.
+TreeEdgeUpdates	4	Extra	Tree extensions	-	Combines tree traversal with path processing or a second optimization.
+ConnectedPaintings	4	Extra	Tree extensions	-	Combines tree traversal with path processing or a second optimization.
+SubtreeQueries	4	Extra	Tree extensions	-	Combines tree traversal with path processing or a second optimization.
+PatrolRoads	4	Extra	Tree extensions	-	Combines tree traversal with path processing or a second optimization.
+TrainingRoutes	4	Extra	Tree extensions	-	Combines tree traversal with path processing or a second optimization.
+NCSerializeAndDeserializeBinaryTree	4	Extra	Trees	-	Advanced exercise in trees with Serialize and Deserialize Binary Tree.
+NCSearchForWordIi	4	Extra	Tries	-	Advanced exercise in tries with Word Search II.
+BlockedBillboard	5	Extra	Case enumeration	-	Most of the work is specific to the puzzle constraints.
+CowGymnastics	5	Extra	Case enumeration	-	Most of the work is specific to the puzzle constraints.
+CrossingPairs	5	Extra	Case enumeration	-	Most of the work is specific to the puzzle constraints.
+SleepyHerding	5	Extra	Case enumeration	-	Most of the work is specific to the puzzle constraints.
+Kayaking	5	Extra	Case enumeration	-	Most of the work is specific to the puzzle constraints.
+PhotoLineup	5	Extra	Case enumeration	-	Most of the work is specific to the puzzle constraints.
+LoadBalancing	5	Extra	Case enumeration	-	Most of the work is specific to the puzzle constraints.
+BlockedBillboard2	5	Extra	Case enumeration	-	Most of the work is specific to the puzzle constraints.
+GenomeTriples	5	Extra	Case enumeration	-	Most of the work is specific to the puzzle constraints.
+SleepingInClass	5	Extra	Case enumeration	-	Most of the work is specific to the puzzle constraints.
+ThreeLogos	5	Extra	Case enumeration	-	Most of the work is specific to the puzzle constraints.
+RaceFinish	5	Extra	Case enumeration	-	Most of the work is specific to the puzzle constraints.
+ContactTracing	5	Extra	Case enumeration	-	Most of the work is specific to the puzzle constraints.
+WheresBessie	5	Extra	Case enumeration	-	Most of the work is specific to the puzzle constraints.
+XorPaths	5	Extra	Meet in the middle	-	Splits exponential enumeration into two half searches.
+SubsetCount	5	Extra	Meet in the middle	-	Splits exponential enumeration into two half searches.
+DoubleVisit	6	Extra	Functional graphs	-	Relies on exactly one outgoing edge per node.
+PlanetCycles	6	Extra	Functional graphs	-	Relies on exactly one outgoing edge per node.
+HerdFence	6	Extra	Connectivity extensions	-	Adds a specialized component rule or offline processing.
+FencedFields	6	Extra	Connectivity extensions	-	Adds a specialized component rule or offline processing.
+PortalSort	6	Extra	Connectivity extensions	-	Adds a specialized component rule or offline processing.
+VideoRecs	6	Extra	Connectivity extensions	-	Adds a specialized component rule or offline processing.
+MilkFactory	6	Extra	Connectivity extensions	-	Adds a specialized component rule or offline processing.
+ForestComponents	6	Extra	Connectivity extensions	-	Adds a specialized component rule or offline processing.
+FavoriteColors	6	Extra	Connectivity extensions	-	Adds a specialized component rule or offline processing.
+PriorityCourses	6	Extra	Constrained ordering	-	Requires an additional ordering objective beyond feasibility.
+RangedTopoSort	6	Extra	Constrained ordering	-	Requires an additional ordering objective beyond feasibility.
+GraphGirth	6	Extra	Graph extensions	-	Adds specialized edge rules or a larger search state.
+RouteInvestigation	6	Extra	Graph extensions	-	Adds specialized edge rules or a larger search state.
+LaserRelay	6	Extra	Graph extensions	-	Adds specialized edge rules or a larger search state.
+SmallMultiple	6	Extra	Graph extensions	-	Adds specialized edge rules or a larger search state.
+EvenOutdegree	6	Extra	Graph extensions	-	Adds specialized edge rules or a larger search state.
+PalindromeWalk	6	Extra	Graph extensions	-	Adds specialized edge rules or a larger search state.
+CommuterPass	6	Extra	Graph extensions	-	Adds specialized edge rules or a larger search state.
+DetourCosts	6	Extra	Graph extensions	-	Adds specialized edge rules or a larger search state.
+RecolorRobot	6	Extra	Graph extensions	-	Adds specialized edge rules or a larger search state.
+NCReconstructFlightPath	6	Extra	Advanced Graphs	-	Advanced exercise in advanced graphs with Reconstruct Itinerary.
+NCForeignDictionary	6	Extra	Advanced Graphs	-	Advanced exercise in advanced graphs with Alien Dictionary.
+DairyDecisions	7	Extra	Greedy extensions	-	Needs a problem-specific exchange argument or matching rule.
+HighLow	7	Extra	Greedy extensions	-	Needs a problem-specific exchange argument or matching rule.
+PackingRanges	7	Extra	Greedy extensions	-	Needs a problem-specific exchange argument or matching rule.
+SushiBelt	7	Extra	Greedy extensions	-	Needs a problem-specific exchange argument or matching rule.
+Deforestation	7	Extra	Greedy extensions	-	Needs a problem-specific exchange argument or matching rule.
+SurvivalWeakest	7	Extra	Greedy extensions	-	Needs a problem-specific exchange argument or matching rule.
+CandyCarts	7	Extra	Greedy extensions	-	Needs a problem-specific exchange argument or matching rule.
+NCDesignTwitterFeed	7	Extra	Heap / Priority Queue	-	Advanced exercise in heap / priority queue with Design Twitter.
+NCMinimumIntervalIncludingQuery	7	Extra	Intervals	-	Advanced exercise in intervals with Minimum Interval to Include Each Query.
+MatchingPlaylists	8	Extra	Advanced DP	-	Adds state dimensions or an optimization beyond the first DP pass.
+ProfitTour	8	Extra	Advanced DP	-	Adds state dimensions or an optimization beyond the first DP pass.
+GrandTour	8	Extra	Advanced DP	-	Adds state dimensions or an optimization beyond the first DP pass.
+DigitSumRange	8	Extra	Advanced DP	-	Adds state dimensions or an optimization beyond the first DP pass.
+WireLayers	8	Extra	Advanced DP	-	Adds state dimensions or an optimization beyond the first DP pass.
+SkylinePhoto	8	Extra	Advanced DP	-	Adds state dimensions or an optimization beyond the first DP pass.
+CircularBarn	8	Extra	Advanced DP	-	Adds state dimensions or an optimization beyond the first DP pass.
+PairCancellation	8	Extra	Advanced DP	-	Adds state dimensions or an optimization beyond the first DP pass.
+QuantumPaths	8	Extra	Advanced DP	-	Adds state dimensions or an optimization beyond the first DP pass.
+PilingPapers	8	Extra	Advanced DP	-	Adds state dimensions or an optimization beyond the first DP pass.
+LevelBlockers	8	Extra	Bitmask DP	-	Combines DFS intervals with a bitmask over depths.
+NCBurstBalloons	8	Extra	2-D Dynamic Programming	-	Advanced exercise in 2-d dynamic programming with Burst Balloons.
+NCRegularExpressionMatching	8	Extra	2-D Dynamic Programming	-	Advanced exercise in 2-d dynamic programming with Regular Expression Matching.

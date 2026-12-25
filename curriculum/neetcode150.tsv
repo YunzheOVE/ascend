@@ -1,0 +1,151 @@
+slug	title	section	difficulty	status	local_id	comparison
+duplicate-integer	Contains Duplicate	Arrays & Hashing	Easy	related variant	DistinctNumbers	Count distinct positive values instead of detecting a duplicate in signed or empty input.
+is-anagram	Valid Anagram	Arrays & Hashing	Easy	missing	-	-
+two-integer-sum	Two Sum	Arrays & Hashing	Easy	related variant	TwoGifts	Positive prices, optional answer and any index order instead of a guaranteed ordered pair.
+anagram-groups	Group Anagrams	Arrays & Hashing	Medium	missing	-	-
+top-k-elements-in-list	Top K Frequent Elements	Arrays & Hashing	Medium	missing	-	-
+string-encode-and-decode	Encode and Decode Strings	Arrays & Hashing	Medium	missing	-	-
+products-of-array-discluding-self	Product of Array Except Self	Arrays & Hashing	Medium	missing	-	-
+valid-sudoku	Valid Sudoku	Arrays & Hashing	Medium	missing	-	-
+longest-consecutive-sequence	Longest Consecutive Sequence	Arrays & Hashing	Medium	missing	-	-
+is-palindrome	Valid Palindrome	Two Pointers	Easy	missing	-	-
+two-integer-sum-ii	Two Sum II Input Array Is Sorted	Two Pointers	Medium	related variant	TwoGifts	Unsorted prices and zero-based indices instead of sorted input and one-based indices.
+three-integer-sum	3Sum	Two Pointers	Medium	related variant	ThreeGifts	One index triple for a budget instead of every unique zero-sum value triple.
+max-water-container	Container With Most Water	Two Pointers	Medium	missing	-	-
+trapping-rain-water	Trapping Rain Water	Two Pointers	Hard	missing	-	-
+buy-and-sell-crypto	Best Time to Buy and Sell Stock	Sliding Window	Easy	missing	-	-
+longest-substring-without-duplicates	Longest Substring Without Repeating Characters	Sliding Window	Medium	related variant	GenreStretch	A cap on distinct genres permits repeats that a unique substring forbids.
+longest-repeating-substring-with-replacement	Longest Repeating Character Replacement	Sliding Window	Medium	missing	-	-
+permutation-string	Permutation in String	Sliding Window	Medium	related variant	AnagramWindows	Count distinct matching substrings instead of reporting existence.
+minimum-window-with-characters	Minimum Window Substring	Sliding Window	Hard	missing	-	-
+sliding-window-maximum	Sliding Window Maximum	Sliding Window	Hard	equivalent	WindowPeaks	Same ordered maxima and window bounds through 100000 elements. Local values allow a wider signed range.
+binary-search	Binary Search	Binary Search	Easy	related variant	LampPosts	Count posts in inclusive ranges after sorting instead of locating one exact index.
+search-2d-matrix	Search a 2D Matrix	Binary Search	Medium	missing	-	-
+eating-bananas	Koko Eating Bananas	Binary Search	Medium	related variant	BakeryOvens	Minimize elapsed time for parallel production instead of speed for sequential piles.
+find-minimum-in-rotated-sorted-array	Find Minimum in Rotated Sorted Array	Binary Search	Medium	missing	-	-
+find-target-in-rotated-sorted-array	Search in Rotated Sorted Array	Binary Search	Medium	missing	-	-
+time-based-key-value-store	Time Based Key Value Store	Binary Search	Medium	missing	-	-
+median-of-two-sorted-arrays	Median of Two Sorted Arrays	Binary Search	Hard	missing	-	-
+reverse-a-linked-list	Reverse Linked List	Linked List	Easy	missing	-	-
+merge-two-sorted-linked-lists	Merge Two Sorted Lists	Linked List	Easy	missing	-	-
+linked-list-cycle-detection	Linked List Cycle	Linked List	Easy	missing	-	-
+reorder-linked-list	Reorder List	Linked List	Medium	missing	-	-
+remove-node-from-end-of-linked-list	Remove Nth Node From End of List	Linked List	Medium	missing	-	-
+copy-linked-list-with-random-pointer	Copy List With Random Pointer	Linked List	Medium	missing	-	-
+add-two-numbers	Add Two Numbers	Linked List	Medium	missing	-	-
+find-duplicate-integer	Find the Duplicate Number	Linked List	Medium	missing	-	-
+lru-cache	LRU Cache	Linked List	Medium	missing	-	-
+merge-k-sorted-linked-lists	Merge K Sorted Lists	Linked List	Hard	missing	-	-
+reverse-nodes-in-k-group	Reverse Nodes in K Group	Linked List	Hard	missing	-	-
+validate-parentheses	Valid Parentheses	Stack	Easy	missing	-	-
+minimum-stack	Min Stack	Stack	Medium	missing	-	-
+evaluate-reverse-polish-notation	Evaluate Reverse Polish Notation	Stack	Medium	missing	-	-
+daily-temperatures	Daily Temperatures	Stack	Medium	related variant	PreviousCheaper	Find a prior lower index instead of the wait for a future warmer day.
+car-fleet	Car Fleet	Stack	Medium	missing	-	-
+largest-rectangle-in-histogram	Largest Rectangle in Histogram	Stack	Hard	related variant	TeamStrength	Return best minimum height per width instead of one maximum area.
+invert-a-binary-tree	Invert Binary Tree	Trees	Easy	missing	-	-
+depth-of-binary-tree	Maximum Depth of Binary Tree	Trees	Easy	missing	-	-
+binary-tree-diameter	Diameter of Binary Tree	Trees	Easy	missing	-	-
+balanced-binary-tree	Balanced Binary Tree	Trees	Easy	missing	-	-
+same-binary-tree	Same Tree	Trees	Easy	missing	-	-
+subtree-of-a-binary-tree	Subtree of Another Tree	Trees	Easy	missing	-	-
+lowest-common-ancestor-in-binary-search-tree	Lowest Common Ancestor of a Binary Search Tree	Trees	Medium	missing	-	-
+level-order-traversal-of-binary-tree	Binary Tree Level Order Traversal	Trees	Medium	missing	-	-
+binary-tree-right-side-view	Binary Tree Right Side View	Trees	Medium	missing	-	-
+count-good-nodes-in-binary-tree	Count Good Nodes in Binary Tree	Trees	Medium	missing	-	-
+valid-binary-search-tree	Validate Binary Search Tree	Trees	Medium	missing	-	-
+kth-smallest-integer-in-bst	Kth Smallest Element in a BST	Trees	Medium	missing	-	-
+binary-tree-from-preorder-and-inorder-traversal	Construct Binary Tree from Preorder and Inorder Traversal	Trees	Medium	missing	-	-
+binary-tree-maximum-path-sum	Binary Tree Maximum Path Sum	Trees	Hard	missing	-	-
+serialize-and-deserialize-binary-tree	Serialize and Deserialize Binary Tree	Trees	Hard	missing	-	-
+implement-prefix-tree	Implement Trie Prefix Tree	Tries	Medium	missing	-	-
+design-word-search-data-structure	Design Add and Search Words Data Structure	Tries	Medium	missing	-	-
+search-for-word-ii	Word Search II	Tries	Hard	missing	-	-
+subsets	Subsets	Backtracking	Medium	missing	-	-
+combination-target-sum	Combination Sum	Backtracking	Medium	missing	-	-
+combination-target-sum-ii	Combination Sum II	Backtracking	Medium	missing	-	-
+permutations	Permutations	Backtracking	Medium	related variant	AllArrangements	Repeated letters require deduplication and ordered strings instead of distinct integer permutations.
+subsets-ii	Subsets II	Backtracking	Medium	missing	-	-
+generate-parentheses	Generate Parentheses	Backtracking	Medium	missing	-	-
+search-for-word	Word Search	Backtracking	Medium	missing	-	-
+palindrome-partitioning	Palindrome Partitioning	Backtracking	Medium	missing	-	-
+combinations-of-a-phone-number	Letter Combinations of a Phone Number	Backtracking	Medium	missing	-	-
+n-queens	N Queens	Backtracking	Hard	related variant	BlockedQueens	Count placements on a blocked eight-square-wide board instead of listing boards for variable n.
+kth-largest-integer-in-a-stream	Kth Largest Element in a Stream	Heap / Priority Queue	Easy	missing	-	-
+last-stone-weight	Last Stone Weight	Heap / Priority Queue	Easy	missing	-	-
+k-closest-points-to-origin	K Closest Points to Origin	Heap / Priority Queue	Medium	missing	-	-
+kth-largest-element-in-an-array	Kth Largest Element in an Array	Heap / Priority Queue	Medium	missing	-	-
+task-scheduling	Task Scheduler	Heap / Priority Queue	Medium	missing	-	-
+design-twitter-feed	Design Twitter	Heap / Priority Queue	Medium	missing	-	-
+find-median-in-a-data-stream	Find Median From Data Stream	Heap / Priority Queue	Hard	missing	-	-
+count-number-of-islands	Number of Islands	Graphs	Medium	equivalent	CountingRooms	Same four-neighbor component count. Relabel land and water as floor and wall. Local area limit covers 100 by 100.
+max-area-of-island	Max Area of Island	Graphs	Medium	related variant	IceRegions	Also requires component count and maximum perimeter.
+clone-graph	Clone Graph	Graphs	Medium	missing	-	-
+islands-and-treasure	Walls and Gates	Graphs	Medium	related variant	NearestCharger	Return distances with unreachable cells marked -1 instead of updating rooms with an infinity sentinel.
+rotting-fruit	Rotting Oranges	Graphs	Medium	related variant	NearestCharger	Compute the distance field instead of elapsed time until all reachable fruit changes.
+pacific-atlantic-water-flow	Pacific Atlantic Water Flow	Graphs	Medium	missing	-	-
+surrounded-regions	Surrounded Regions	Graphs	Medium	missing	-	-
+course-schedule	Course Schedule	Graphs	Medium	related variant	CoursePlanner	Produce a valid ordering instead of a feasibility flag.
+course-schedule-ii	Course Schedule II	Graphs	Medium	equivalent	CoursePlanner	Same valid order or empty result. Reverse each prerequisite pair on input. Local graph limits cover the reference.
+valid-tree	Graph Valid Tree	Graphs	Medium	missing	-	-
+count-connected-components	Number of Connected Components in an Undirected Graph	Graphs	Medium	related variant	Rewiring	Return required rewires or impossibility instead of component count.
+redundant-connection	Redundant Connection	Graphs	Medium	missing	-	-
+word-ladder	Word Ladder	Graphs	Hard	missing	-	-
+network-delay-time	Network Delay Time	Advanced Graphs	Medium	related variant	ShortestRoutes	Fixed source and all distances instead of the last arrival from a chosen source.
+reconstruct-flight-path	Reconstruct Itinerary	Advanced Graphs	Hard	missing	-	-
+min-cost-to-connect-points	Min Cost to Connect All Points	Advanced Graphs	Medium	related variant	CableNetwork	Explicit weighted edges instead of implicit Manhattan distances between points.
+swim-in-rising-water	Swim in Rising Water	Advanced Graphs	Hard	related variant	SkiTrail	Threshold on elevation differences between neighbors instead of absolute water level.
+foreign-dictionary	Alien Dictionary	Advanced Graphs	Hard	missing	-	-
+cheapest-flight-path	Cheapest Flights Within K Stops	Advanced Graphs	Medium	related variant	TravelVoucher	One discounted edge instead of a bound on stops.
+climbing-stairs	Climbing Stairs	1-D Dynamic Programming	Easy	related variant	DiceSums	Up to six step sizes and modular counting instead of exact one- or two-step paths.
+min-cost-climbing-stairs	Min Cost Climbing Stairs	1-D Dynamic Programming	Easy	missing	-	-
+house-robber	House Robber	1-D Dynamic Programming	Medium	missing	-	-
+house-robber-ii	House Robber II	1-D Dynamic Programming	Medium	missing	-	-
+longest-palindromic-substring	Longest Palindromic Substring	1-D Dynamic Programming	Medium	missing	-	-
+palindromic-substrings	Palindromic Substrings	1-D Dynamic Programming	Medium	missing	-	-
+decode-ways	Decode Ways	1-D Dynamic Programming	Medium	missing	-	-
+coin-change	Coin Change	1-D Dynamic Programming	Medium	related variant	FewestCoins	Positive targets and bounded denominations exclude zero amount and very large coins.
+maximum-product-subarray	Maximum Product Subarray	1-D Dynamic Programming	Medium	missing	-	-
+word-break	Word Break	1-D Dynamic Programming	Medium	missing	-	-
+longest-increasing-subsequence	Longest Increasing Subsequence	1-D Dynamic Programming	Medium	related variant	RisingPrices	Positive prices and up to 100000 elements exclude signed inputs and demand a faster algorithm.
+partition-equal-subset-sum	Partition Equal Subset Sum	1-D Dynamic Programming	Medium	related variant	TugOfWar	Minimize the weight difference instead of deciding exact equality.
+count-paths	Unique Paths	2-D Dynamic Programming	Medium	related variant	TreasureWalk	Maximize collected value instead of counting paths.
+longest-common-subsequence	Longest Common Subsequence	2-D Dynamic Programming	Medium	equivalent	CommonThread	Same subsequence length for two nonempty lowercase strings up to 1000 each.
+buy-and-sell-crypto-with-cooldown	Best Time to Buy and Sell Stock with Cooldown	2-D Dynamic Programming	Medium	missing	-	-
+coin-change-ii	Coin Change II	2-D Dynamic Programming	Medium	related variant	ChangeCombinations	Modular result and positive target instead of exact count including zero amount.
+target-sum	Target Sum	2-D Dynamic Programming	Medium	related variant	TugOfWar	Optimize team imbalance instead of counting sign assignments reaching a specified total.
+interleaving-string	Interleaving String	2-D Dynamic Programming	Medium	missing	-	-
+longest-increasing-path-in-matrix	Longest Increasing Path in a Matrix	2-D Dynamic Programming	Hard	missing	-	-
+count-subsequences	Distinct Subsequences	2-D Dynamic Programming	Hard	missing	-	-
+edit-distance	Edit Distance	2-D Dynamic Programming	Medium	related variant	TypoFixer	Uppercase nonempty strings exclude empty-string base cases.
+burst-balloons	Burst Balloons	2-D Dynamic Programming	Hard	missing	-	-
+regular-expression-matching	Regular Expression Matching	2-D Dynamic Programming	Hard	missing	-	-
+maximum-subarray	Maximum Subarray	Greedy	Medium	equivalent	BestStreak	Same nonempty contiguous maximum sum through 100000 elements. Local values allow a wider signed range.
+jump-game	Jump Game	Greedy	Medium	missing	-	-
+jump-game-ii	Jump Game II	Greedy	Medium	missing	-	-
+gas-station	Gas Station	Greedy	Medium	missing	-	-
+hand-of-straights	Hand of Straights	Greedy	Medium	missing	-	-
+merge-triplets-to-form-target	Merge Triplets to Form Target Triplet	Greedy	Medium	missing	-	-
+partition-labels	Partition Labels	Greedy	Medium	missing	-	-
+valid-parenthesis-string	Valid Parenthesis String	Greedy	Medium	missing	-	-
+insert-new-interval	Insert Interval	Intervals	Medium	missing	-	-
+merge-intervals	Merge Intervals	Intervals	Medium	missing	-	-
+non-overlapping-intervals	Non Overlapping Intervals	Intervals	Medium	related variant	FilmFestival	Count kept intervals instead of removals.
+meeting-schedule	Meeting Rooms	Intervals	Easy	related variant	PeakOccupancy	Return rooms needed instead of whether one person can attend every meeting.
+meeting-schedule-ii	Meeting Rooms II	Intervals	Medium	related variant	PeakOccupancy	Same reuse rule but local input excludes the empty schedule.
+minimum-interval-including-query	Minimum Interval to Include Each Query	Intervals	Hard	missing	-	-
+single-number	Single Number	Bit Manipulation	Easy	missing	-	-
+number-of-one-bits	Number of 1 Bits	Bit Manipulation	Easy	missing	-	-
+counting-bits	Counting Bits	Bit Manipulation	Easy	missing	-	-
+reverse-bits	Reverse Bits	Bit Manipulation	Easy	missing	-	-
+missing-number	Missing Number	Bit Manipulation	Easy	missing	-	-
+sum-of-two-integers	Sum of Two Integers	Bit Manipulation	Medium	missing	-	-
+reverse-integer	Reverse Integer	Bit Manipulation	Medium	missing	-	-
+rotate-matrix	Rotate Image	Math & Geometry	Medium	missing	-	-
+spiral-matrix	Spiral Matrix	Math & Geometry	Medium	missing	-	-
+set-zeroes-in-matrix	Set Matrix Zeroes	Math & Geometry	Medium	missing	-	-
+non-cyclical-number	Happy Number	Math & Geometry	Easy	missing	-	-
+plus-one	Plus One	Math & Geometry	Easy	missing	-	-
+pow-x-n	Pow(x, n)	Math & Geometry	Medium	related variant	FastPower	Batched modular integers instead of floating-point powers with signed exponents.
+multiply-strings	Multiply Strings	Math & Geometry	Medium	missing	-	-
+count-squares	Detect Squares	Math & Geometry	Medium	missing	-	-

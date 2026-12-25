@@ -5,6 +5,12 @@ import sys
 import threading
 import time
 import traceback
+from pathlib import Path
+
+# Isolated mode (-I) excludes the trusted runner directory from sys.path.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from nc.nodes import ListNode, TreeNode, Node, invoke
+sys.path.pop(0)
 
 # What LeetCode's Python 3 environment pre-imports, so solutions paste over unchanged.
 PRELUDE = """from typing import *
@@ -35,7 +41,7 @@ def main():
 
     with open(sys.argv[1]) as f:
         data = json.load(f)
-    ns = {}
+    ns = dict(ListNode=ListNode, TreeNode=TreeNode, Node=Node)
     exec(PRELUDE, ns)
     try:
         exec(compile(data["code"], "solution.py", "exec"), ns)
@@ -46,7 +52,9 @@ def main():
     for args in data["tests"]:
         start = time.perf_counter()
         try:
-            res = fn(*args)
+            if data.get("number"):
+                fn = getattr(ns["Solution"](), data["func"])
+            res = invoke(data.get("number"), fn, args)
         except BaseException:
             return send(error=user_traceback())
         ms = round((time.perf_counter() - start) * 1000, 1)

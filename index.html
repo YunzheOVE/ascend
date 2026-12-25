@@ -413,6 +413,8 @@
     .confetti { display:none; }
   }
 </style>
+<link rel="stylesheet" href="/study.css">
+<script src="/study.js"></script>
 </head>
 <body data-view="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -445,19 +447,19 @@
       <path d="M9.5 20L16 13l6.5 7" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     ascend<span class="sub hide-sm">· unofficial practice judge for usaco.guide</span></a>
   <div class="crumb" data-show="ws">
-    <a class="btn ghost" id="crumbBack" href="#/" title="Back"><svg class="i"><use href="#i-back"/></svg><span class="hide-sm" id="crumbBackLbl">Problems</span></a>
+    <a class="btn ghost" id="crumbBack" aria-label="Back" href="#/" title="Back"><svg aria-hidden="true" class="i"><use href="#i-back"/></svg><span class="hide-sm" id="crumbBackLbl">Problems</span></a>
     <span class="sep hide-sm"></span>
-    <button class="btn ghost icon" id="prev" title="Previous problem" aria-label="Previous problem"><svg class="i"><use href="#i-left"/></svg></button>
-    <button class="btn ghost icon" id="next" title="Next problem" aria-label="Next problem"><svg class="i"><use href="#i-right"/></svg></button>
+    <button class="btn ghost icon" id="prev" title="Previous problem" aria-label="Previous problem"><svg aria-hidden="true" class="i"><use href="#i-left"/></svg></button>
+    <button class="btn ghost icon" id="next" title="Next problem" aria-label="Next problem"><svg aria-hidden="true" class="i"><use href="#i-right"/></svg></button>
     <span class="num" id="crumbNum"></span><span class="title" id="crumbTitle"></span>
     <span id="crumbStatus"></span>
-    <button class="seq-chip hide-sm" id="crumbSeq" title="Show this list" aria-haspopup="dialog" hidden><span id="crumbSeqTxt"></span><svg class="i"><use href="#i-right"/></svg></button>
+    <button class="seq-chip hide-sm" id="crumbSeq" title="Show this list" aria-haspopup="dialog" hidden><span id="crumbSeqTxt"></span><svg aria-hidden="true" class="i"><use href="#i-right"/></svg></button>
   </div>
   <div class="spacer"></div>
-  <button class="btn search-btn" id="openPal" title="Search problems (Ctrl+K)"><svg class="i"><use href="#i-search"/></svg><span class="hide-sm">Search</span><kbd class="hide-sm">Ctrl K</kbd></button>
+  <button class="btn search-btn" id="openPal" aria-label="Search" title="Search problems (Ctrl+K)"><svg aria-hidden="true" class="i"><use href="#i-search"/></svg><span class="hide-sm">Search</span><kbd class="hide-sm">Ctrl K</kbd></button>
   <div class="timer" id="timer" data-show="ws">
-    <button class="btn main" id="tMain" aria-haspopup="true"><svg class="i"><use href="#i-clock"/></svg><span id="tText">Timer</span></button>
-    <button class="btn ghost icon" id="tStop" title="Stop timer" aria-label="Stop timer" hidden><svg class="i"><use href="#i-x"/></svg></button>
+    <button class="btn main" id="tMain" aria-haspopup="true"><svg aria-hidden="true" class="i"><use href="#i-clock"/></svg><span id="tText">Timer</span></button>
+    <button class="btn ghost icon" id="tStop" title="Stop timer" aria-label="Stop timer" hidden><svg aria-hidden="true" class="i"><use href="#i-x"/></svg></button>
     <div class="menu" id="tMenu" hidden>
       <div class="label">Mock interview countdown</div>
       <button data-min="15">Warm-up <span>15 min</span></button>
@@ -465,59 +467,55 @@
       <button data-min="45">Full round <span>45 min</span></button>
     </div>
   </div>
-  <button class="btn" id="random" title="Open a random unsolved problem"><svg class="i"><use href="#i-shuffle"/></svg><span class="hide-sm">Random unsolved</span></button>
+  <button class="btn" id="random" title="Open a random unsolved problem"><svg aria-hidden="true" class="i"><use href="#i-shuffle"/></svg><span class="hide-sm">Random unsolved</span></button>
   <button class="btn icon" id="theme" title="Toggle light / dark" aria-label="Toggle light or dark theme">
     <svg class="i theme-light"><use href="#i-moon"/></svg><svg class="i theme-dark"><use href="#i-sun"/></svg>
   </button>
 </header>
 
 <div id="home">
+  <a class="skip-main" href="#homeMain">Skip to content</a>
   <aside class="side">
     <a class="brand" href="#/" aria-label="Ascend home">
       <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/>
       <path d="M9.5 20L16 13l6.5 7" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       ascend</a>
-    <button class="side-cta" id="sideRandom" title="Open a random unsolved problem"><svg class="i"><use href="#i-shuffle"/></svg><span>Random unsolved</span></button>
-    <nav class="side-nav" aria-label="Pages"><a href="#/roadmap" id="navRoadmap"><svg class="i"><use href="#i-tree"/></svg>Roadmap</a>
-      <button id="sideMock" title="A random unsolved Medium from the 4-week plan, topic hidden, 45-minute timer"><svg class="i"><use href="#i-clock"/></svg>Mock interview</button></nav>
-    <nav class="side-nav" id="sideNav" aria-label="Filter by status">
-      <button data-status="all"><svg class="i"><use href="#i-grid"/></svg>All problems<span class="cnt"></span></button>
-      <button data-status="unsolved"><svg class="i"><use href="#i-circle"/></svg>Unsolved<span class="cnt"></span></button>
-      <button data-status="starred"><svg class="i"><use href="#i-star"/></svg>Starred<span class="cnt"></span></button>
-      <button data-status="solved"><svg class="i"><use href="#i-done"/></svg>Solved<span class="cnt"></span></button>
-      <button data-status="review"><svg class="i"><use href="#i-clock"/></svg>Review due<span class="cnt"></span></button>
+    <nav class="side-nav" aria-label="Pages">
+      <a href="#/roadmap" id="navRoadmap"><svg aria-hidden="true" class="i"><use href="#i-tree"/></svg>Roadmap</a>
+      <a href="#/review" id="navReview"><svg aria-hidden="true" class="i"><use href="#i-clock"/></svg>Review <span id="reviewCount"></span></a>
+      <a href="#/problems" id="navProblems"><svg aria-hidden="true" class="i"><use href="#i-grid"/></svg>All Problems</a>
     </nav>
-    <div class="side-prog">
-      <div class="ringrow">
-        <div class="ringwrap"><svg class="ringsvg" viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="48"/><circle class="val" id="ringVal" cx="60" cy="60" r="48" pathLength="100"/></svg><b id="ringPct">0%</b></div>
-        <div class="t"><b><span id="solvedCount">0</span> / <span id="totalCount">0</span></b>problems solved</div>
-      </div>
-      <div id="diffRows"></div>
-    </div>
     <div class="side-foot">
-      <button id="sideNotes" title="Read all your notes"><svg class="i"><use href="#i-grid"/></svg><span>My notes</span></button>
-      <button id="sidePal" title="Search (Ctrl+K)"><svg class="i"><use href="#i-search"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <button id="sideRandom" aria-label="Random unsolved" title="Random unsolved"><svg aria-hidden="true" class="i"><use href="#i-shuffle"/></svg><span>Random unsolved</span></button>
+      <button id="sideMock" aria-label="Mock interview" title="Start a timed interview"><svg aria-hidden="true" class="i"><use href="#i-clock"/></svg><span>Mock interview</span></button>
+      <button id="sideNotes" aria-label="My notes" title="Read all your notes"><svg aria-hidden="true" class="i"><use href="#i-grid"/></svg><span>My notes</span></button>
+      <button id="sidePal" aria-label="Search" title="Search (Ctrl+K)"><svg aria-hidden="true" class="i"><use href="#i-search"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
       <button id="sideTheme" title="Toggle light / dark" aria-label="Toggle light or dark theme"><svg class="i theme-light"><use href="#i-moon"/></svg><svg class="i theme-dark"><use href="#i-sun"/></svg><span>Theme</span></button>
-      <a href="https://usaco.guide" target="_blank" rel="noopener" title="Open usaco.guide"><svg class="i"><use href="#i-ext"/></svg><span>usaco.guide</span></a>
+      <a href="https://usaco.guide" target="_blank" rel="noopener" title="Open usaco.guide"><svg aria-hidden="true" class="i"><use href="#i-ext"/></svg><span>usaco.guide</span></a>
     </div>
   </aside>
-  <main class="home-main" id="homeMain">
-    <div class="home-inner" id="probPage">
+  <main class="home-main" id="homeMain" tabindex="-1">
+    <div class="home-inner study" id="focusPage"></div>
+    <div class="home-inner study" id="reviewPage" hidden></div>
+    <div class="home-inner" id="probPage" hidden>
       <div class="searchbar">
-        <label class="bigsearch"><svg class="i"><use href="#i-search"/></svg>
-          <input id="q" type="search" placeholder=" " aria-label="Filter problems by title, topic or difficulty" autocomplete="off">
+        <label class="bigsearch"><svg aria-hidden="true" class="i"><use href="#i-search"/></svg>
+          <input id="q" name="query" type="search" placeholder=" " aria-label="Filter problems by title, topic or difficulty" autocomplete="off">
           <span class="ph" id="ph" aria-hidden="true">Search "graphs"</span><kbd>/</kbd></label>
         <div class="lvl" id="diffSeg" role="group" aria-label="Difficulty"></div>
       </div>
-      <h1 class="page-title">Problems</h1>
-      <p class="page-sub">An unofficial practice judge for <a href="https://usaco.guide" target="_blank" rel="noopener">usaco.guide</a>: submit and test your solutions, LeetCode-style. Topics name the area, not the trick.</p>
-      <a class="resume" id="resume" href="#/" hidden><span class="lbl" id="resumeLbl">Continue</span><span id="resumeTitle"></span><svg class="i"><use href="#i-arrow"/></svg></a>
-      <button class="resume" id="reviewChip" hidden><span class="lbl review">Review</span><span id="reviewText"></span><svg class="i"><use href="#i-arrow"/></svg></button>
+      <h1 class="page-title">All Problems</h1>
+      <div class="filters">
+        <select id="source" aria-label="Source"><option value="all">All sources</option><option value="nc">NeetCode 150</option><option value="original">USACO · Original order</option></select>
+        <select id="priority" aria-label="Priority"><option value="all">Any priority</option><option>Core</option><option>Reinforcement</option><option>Extra</option></select>
+        <select id="pattern" aria-label="Pattern"><option value="all">Any pattern</option></select>
+        <select id="status" aria-label="Status"><option value="all">Any status</option><option value="unsolved">Unsolved</option><option value="attempted">Attempted</option><option value="solved">Solved</option><option value="flagged">Flagged</option><option value="starred">USACO stars</option><option value="review">Review due</option><option value="recalled">Recalled</option></select>
+      </div>
       <div class="list-head" id="listHead"></div>
       <div class="plist" id="plist"></div>
     </div>
     <div class="home-inner" id="roadPage" hidden>
-      <h1 class="page-title">Roadmap</h1>
+      <a href="#/roadmap">← Roadmap</a><h1 class="page-title">Original plan</h1>
       <p class="page-sub">Every topic is a usaco.guide module, in a suggested order; follow the arrows down. Click a topic for its problems, or switch to the 4-week plan to see only its core interview problems.</p>
       <div class="lvl" id="viewSeg" role="group" aria-label="Roadmap view"></div>
       <div class="tree-legend"><span>Core</span><span class="k-gr">Graphs</span><span class="k-dp">DP by type</span><span class="k-mt">Math</span></div>
@@ -542,24 +540,24 @@
     <div class="panel" id="bottom">
       <div class="panel-head"><b>Results</b><span class="spacer"></span>
         <button class="btn ghost" id="customToggle" aria-expanded="false" title="Run on your own input">Test</button>
-        <button class="btn" id="run" title="Run examples (Ctrl+Enter)"><svg class="i"><use href="#i-play"/></svg>Run</button>
+        <button class="btn" id="run" title="Run examples (Ctrl+Enter)"><svg aria-hidden="true" class="i"><use href="#i-play"/></svg>Run</button>
         <button class="btn primary" id="submit" title="Submit all tests (Ctrl+')">Submit</button>
       </div>
       <div class="custom-box" id="customBox" hidden>
         <label for="customIn" id="customLabel">Your input: one JSON value per line</label>
         <textarea id="customIn" spellcheck="false" rows="4"></textarea>
         <div class="custom-actions"><button class="btn ghost" id="customSample">Use example</button>
-          <button class="btn" id="customRun"><svg class="i"><use href="#i-play"/></svg>Run on this input</button></div>
+          <button class="btn" id="customRun"><svg aria-hidden="true" class="i"><use href="#i-play"/></svg>Run on this input</button></div>
       </div>
-      <div id="result"></div>
+      <div id="result" aria-live="polite"></div>
     </div>
   </section>
 </main>
 
 <div class="overlay" id="palette" hidden>
   <div class="palette" role="dialog" aria-modal="true" aria-label="Search problems">
-    <div class="pal-input"><svg class="i"><use href="#i-search"/></svg>
-      <input id="palInput" placeholder="Search problems or actions…" autocomplete="off" aria-controls="palList"><kbd>Esc</kbd></div>
+    <div class="pal-input"><svg aria-hidden="true" class="i"><use href="#i-search"/></svg>
+      <input id="palInput" aria-label="Search problems or actions" placeholder="Search problems or actions…" autocomplete="off" aria-controls="palList"><kbd>Esc</kbd></div>
     <div id="palList" role="listbox"></div>
     <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
   </div>
@@ -589,7 +587,7 @@
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const icon = (name, cls = "") => `<svg class="i ${cls}"><use href="#i-${name}"/></svg>`;
+const icon = (name, cls = "") => `<svg aria-hidden="true" class="i ${cls}"><use href="#i-${name}"/></svg>`;
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} },
@@ -605,8 +603,9 @@ const editor = window.CodeMirror
                    "Shift-Tab": cm => cm.indentSelection("subtract"), Backspace: smartBackspace,
                    "Ctrl-Enter": () => go("run"), "Ctrl-'": () => go("submit"),
                    "Cmd-Enter": () => go("run"), "Cmd-'": () => go("submit") } })
-  : { getValue: () => $("#code").value, setValue: v => ($("#code").value = v), on() {}, refresh() {} };  // CDN unreachable
-editor.on("change", () => state.cur && store.set("draft:" + state.cur.id, editor.getValue()));
+  : { getValue: () => $("#code").value, setValue: v => ($("#code").value = v), on() {}, refresh() {}, focus() { $("#code").focus(); } };  // CDN unreachable
+editor.on("change", attemptChanged);
+if (!window.CodeMirror) $("#code").addEventListener("input",attemptChanged);
 
 // Ctrl-Space: words already in your code first, then Python keywords and builtins (the mode's "hintWords").
 function wordHint(cm, opts) {
@@ -671,7 +670,7 @@ function statusBadge(s) {
 }
 
 // ---------- home ----------
-const ui = { status: store.get("status") || "all", diff: "any", q: "" };
+const ui = { status: "all", priority:"all", source:"all", pattern:"all", diff: "any", q: "" };
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const solvedOf = list => list.filter(p => p.status === "solved").length;
 
@@ -683,52 +682,6 @@ async function loadList() {
   renderRoadmap();
   renderTree();
   if (state.cur) updateCrumb();
-}
-
-function countTo(el, to, suffix = "") {
-  const from = +(el.dataset.v || 0);
-  el.dataset.v = to;
-  if (from === to || reduced()) return (el.textContent = to + suffix);
-  const t0 = performance.now();
-  const frame = t => {
-    const k = Math.min(1, (t - t0) / 700);
-    el.textContent = Math.round(from + (to - from) * (1 - (1 - k) ** 3)) + suffix;
-    if (k < 1) requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
-}
-
-function renderSide() {
-  const L = state.list, solved = solvedOf(L), pct = Math.round(100 * solved / L.length);
-  countTo($("#solvedCount"), solved);
-  countTo($("#ringPct"), pct, "%");
-  $("#totalCount").textContent = L.length;
-  const due = L.filter(isDue).length;
-  const counts = { all: L.length, starred: L.filter(p => p.starred).length, unsolved: L.length - solved, solved, review: due };
-  $("#reviewChip").hidden = !due;
-  $("#reviewText").textContent = `${due} problem${due === 1 ? "" : "s"} due for review today`;
-  document.querySelectorAll("#sideNav button").forEach(b => {
-    b.querySelector(".cnt").textContent = counts[b.dataset.status];
-    b.setAttribute("aria-pressed", b.dataset.status === ui.status);
-  });
-  const color = { Easy: "green", Medium: "amber", Hard: "red" };
-  $("#diffRows").innerHTML = Object.keys(color).filter(d => L.some(p => p.difficulty === d)).map(d => {
-    const all = L.filter(p => p.difficulty === d), s = solvedOf(all);
-    return `<div class="drow"><span class="pill ${d}">${d}</span><div class="mini" style="--c:var(--${color[d]})"><i data-w="${100 * s / all.length}"></i></div><span class="n">${s}/${all.length}</span></div>`;
-  }).join("");
-  setTimeout(() => {  // after paint, so the bars and ring animate from their previous value
-    $("#ringVal").style.strokeDashoffset = 100 - pct;
-    document.querySelectorAll("#diffRows .mini i").forEach(i => (i.style.width = i.dataset.w + "%"));
-  }, 40);
-  // "Continue" chip: the last problem you opened if unsolved, else the next roadmap problem, else the first unsolved one
-  const last = L.find(p => p.id === store.get("last") && p.status !== "solved");
-  const next = last || roadmapNext() || L.find(p => p.status !== "solved");
-  $("#resume").hidden = !next;
-  if (next) {
-    $("#resume").href = "#/p/" + next.id;
-    $("#resumeLbl").textContent = last ? "Continue" : solved ? "Up next" : "Start here";
-    $("#resumeTitle").textContent = `#${next.n} ${next.title}`;
-  }
 }
 
 function renderFilters() {
@@ -744,46 +697,42 @@ const isDue = p => !!p.due && p.due <= today();
 
 function matches(p) {
   const q = ui.q.trim().toLowerCase();
-  const status = { all: () => true, starred: () => !!p.starred, review: () => isDue(p),
+  const status = { all: () => true, starred: () => !!p.starred, review: () => isDue(p), flagged:()=>p.practice.flagged, recalled:()=>p.practice.recalled, attempted:()=>p.status==="attempted",
                    solved: () => p.status === "solved", unsolved: () => p.status !== "solved" }[ui.status] || (() => true);
   return status()
+    && (ui.source==="all" || (ui.source==="nc" ? p.ncIndex : p.original))
+    && (ui.priority==="all" || ui.priority===p.priority)
+    && (ui.pattern==="all" || ui.pattern===p.pattern)
     && (ui.diff === "any" || p.difficulty === ui.diff)
-    && (!q || `#${p.n} ${p.title} ${p.topic} ${p.group} ${p.difficulty} ${p.division}`.toLowerCase().includes(q));
+    && (!q || `#${p.n} ${p.title} ${p.topic} ${p.group} ${p.pattern} ${p.difficulty} ${p.division} ${p.ncTitle ? "NeetCode 150 " + p.ncTitle : ""}`.toLowerCase().includes(q));
 }
 
 
 function renderList() {
-  // Starred (usaco.guide-recommended) first; sort is stable, so topic order is kept within each part.
-  const shown = state.list.filter(matches).sort((a, b) => !!b.starred - !!a.starred);
-  const active = ui.status !== "all" || ui.diff !== "any" || ui.q.trim();
-  const label = { all: "All problems", unsolved: "Unsolved", starred: "Starred", solved: "Solved", review: "Review due" }[ui.status];
+  const shown = state.list.filter(matches);
+  if (ui.source==="nc") shown.sort((a,b)=>a.ncIndex-b.ncIndex);
+  const active = ["status","source","priority","pattern"].some(k=>ui[k]!=="all") || ui.diff!=="any" || ui.q.trim();
+  const label = ui.source==="nc"?"NeetCode 150":ui.source==="original"?"Original collection":"Problems";
   $("#listHead").innerHTML = `<h2>${label}</h2>
     <span class="count">${shown.length === state.list.length ? shown.length : `${shown.length} of ${state.list.length}`} problems</span>
     ${active ? `<button class="btn ghost" id="clearF">Clear filters</button>` : ""}`;
   $("#plist").dataset.seq = label;
-  $("#plist").innerHTML = shown.length ? shown.map((p, k) => prowHtml(p, k, "#" + p.n)).join("")
+  $("#plist").innerHTML = shown.length ? shown.map((p, k) => prowHtml(p, k, "#" + (ui.source==="nc"?p.ncIndex:p.n), true)).join("")
     : `<div class="empty-state"><b>No problems match</b>Try another topic, difficulty or search.</div>`;
 }
 
-function prowHtml(p, k, label) {  // one problem row, shared by the problem list and the roadmap
+function prowHtml(p, k, label, catalog=false) {  // one problem row, shared by the problem list and the roadmap
   return `
     <a class="prow" href="#/p/${p.id}" style="--i:${k}">
       <span class="rs ${p.status}" title="${{ solved: "Solved", attempted: "Attempted" }[p.status] || "Not attempted"}">${icon({ solved: "check", attempted: "dot" }[p.status] || "circle")}</span>
-      <span class="rn">${label}</span><span class="rt">${esc(p.title)}${p.starred ? `<span class="star" title="Starred on usaco.guide: ${esc(p.starred)}">${icon("star")}</span>` : ""}${isDue(p) ? `<span class="due-tag">Review</span>` : ""}</span>
+      <span class="rn">${label}</span><span class="rt">${esc(catalog && ui.source==="nc"?p.ncTitle:p.title)}${p.starred ? `<span class="star" title="Starred on usaco.guide: ${esc(p.starred)}">${icon("star")}</span>` : ""}${isDue(p) ? `<span class="due-tag">Review</span>` : ""}</span>
       <span class="rg k-${p.kind}"><span class="dotc"></span>${esc(p.topic)}</span>
-      <span class="rd">USACO ${esc(p.division)}</span>
+      <span class="rd">${esc(p.priority)}</span>
       <span class="pill ${p.difficulty}">${p.difficulty}</span>${icon("arrow", "ra")}
     </a>`;
 }
 
 // Roadmap: weeks in order; the first week with unsolved problems is "current" and starts open.
-function roadmapNext() {
-  for (const w of state.roadmap || []) for (const id of w.ids) {
-    const p = state.list.find(x => x.id === id);
-    if (p && p.status !== "solved") return p;
-  }
-}
-
 function renderRoadmap() {
   if (!state.roadmap) return;
   const byId = Object.fromEntries(state.list.map(p => [p.id, p]));
@@ -918,23 +867,19 @@ $("#tree").onclick = e => { const b = e.target.closest("[data-node]"); if (b) op
 $("#viewSeg").onclick = e => { const b = e.target.closest("[data-plan]"); if (b) { ui.plan = b.dataset.plan === "true"; renderTree(); } };
 $("#topicView").onclick = e => { if (e.target.id === "topicView" || e.target.closest(".prow")) $("#topicView").hidden = true; };
 
-function renderHome() { renderSide(); renderFilters(); renderList(); }
+function renderHome() { fillFilters(); renderFilters(); renderList(); renderStudy(); }
 function setFilter(key, value) {
   ui[key] = value;
   if (key !== "q" && key !== "diff") store.set(key, value);
   renderHome();
 }
 $("#diffSeg").onclick = e => { const b = e.target.closest("[data-diff]"); if (b) setFilter("diff", b.dataset.diff); };
-$("#sideNav").onclick = e => {
-  const b = e.target.closest("[data-status]");
-  if (b) { setFilter("status", b.dataset.status); if (location.hash === "#/roadmap") location.hash = "#/"; }
-};
 $("#q").oninput = e => { ui.q = e.target.value; renderList(); };
 $("#listHead").onclick = e => {
   if (e.target.id !== "clearF") return;
   $("#q").value = "";
   Object.assign(ui, { status: "all", diff: "any", q: "" });
-  store.set("status", null);
+  for (const k of ["status","source","priority","pattern"]) $("#"+k).value = ui[k] = "all";
   renderHome();
 };
 
@@ -959,9 +904,9 @@ function renderPalette() {
     { label: "Random unsolved problem", icon: "shuffle", run: randomUnsolved },
     { label: "Mock interview (topic hidden, 45 min)", icon: "clock", run: startMock },
     { label: "Toggle light / dark theme", icon: "moon", run: toggleTheme },
-    { label: "Go to all problems", icon: "grid", run: () => (location.hash = "#/") },
+    { label: "Go to all problems", icon: "grid", run: () => (location.hash = "#/problems") },
   ].filter(a => !q || a.label.toLowerCase().includes(q));
-  const probs = state.list.filter(p => !q || `#${p.n} ${p.title} ${p.topic} ${p.group} ${p.difficulty}`.toLowerCase().includes(q));
+  const probs = state.list.filter(p => !q || `#${p.n} ${p.title} ${p.topic} ${p.group} ${p.difficulty} ${p.ncTitle || ""}`.toLowerCase().includes(q));
   pal.items = [...probs.map(p => () => (location.hash = "#/p/" + p.id)), ...actions.map(a => a.run)];
   pal.i = 0;
   let k = 0;
@@ -995,7 +940,7 @@ $("#openPal").onclick = $("#sidePal").onclick = openPalette;
 document.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#palette").hidden ? openPalette() : closePalette(); }
   else if (e.key === "Escape" && !$("#palette").hidden) closePalette();
-  else if (e.key === "/" && document.body.dataset.view === "home" && !e.target.closest("input, textarea, .CodeMirror")) { e.preventDefault(); $("#q").focus(); }
+  else if (e.key === "/" && document.body.dataset.view === "home" && !e.target.closest("input, textarea, .CodeMirror")) { e.preventDefault(); location.hash="#/problems"; setTimeout(()=>$("#q").focus(),0); }
 }, true);
 
 // ---------- Accepted celebration ----------
@@ -1053,9 +998,9 @@ function updateCrumb() {
   $("#next").disabled = k >= ids.length - 1;
   $("#crumbSeq").hidden = !seq;
   if (seq) $("#crumbSeqTxt").textContent = `${seq.label} · ${k + 1} / ${ids.length}`;
-  const road = seq?.back === "#/roadmap";
-  $("#crumbBack").href = road ? "#/roadmap" : "#/";
-  $("#crumbBackLbl").textContent = road ? "Roadmap" : "Problems";
+  const back = seq?.back || store.get("origin") || "#/roadmap";
+  $("#crumbBack").href = back;
+  $("#crumbBackLbl").textContent = ({"#/problems":"Problems","#/review":"Review","#/original":"Original plan"})[back] || "Roadmap";
 }
 
 // Solve clock: time this tab was visible on the problem since you opened it, and whether you opened a hint.
@@ -1075,11 +1020,12 @@ function startMock() {
   const pools = [inPlan.filter(p => p.status !== "solved" && p.difficulty === "Medium"), inPlan.filter(p => p.status !== "solved"), inPlan.filter(p => p.difficulty === "Medium")];
   const from = pools.find(x => x.length), p = from[Math.floor(Math.random() * from.length)];
   state.mock = { id: p.id, started: false };
+  startRetry(p.id);
   location.hash = "#/p/" + p.id;
 }
 function revealMock(byHint) {
   if (!state.mock || state.mock.id !== state.cur?.id) return;
-  if (byHint) clock.hint = true;
+  if (byHint) { clock.hint = true; store.set("assisted:"+state.cur.id,"yes"); }
   document.body.classList.remove("mock");
   const topic = state.list.find(x => x.id === state.cur.id)?.topic;
   $("#mockBanner span").innerHTML = `<b>Topic: ${esc(topic)}.</b> ${byHint ? "Revealed early, so this counts as using a hint." : "Hints below are open now."}`;
@@ -1088,10 +1034,18 @@ function revealMock(byHint) {
 }
 
 async function openProblem(id) {
+  $("#ws").setAttribute("aria-busy","true");
+  $("#desc").replaceChildren();
   const p = await api("/api/problems/" + id);
   if (p.error) return (location.hash = "#/");
   if (state.cur?.id !== p.id) stopTimer();
   if (clock.id !== p.id) resetClock(p.id);
+  if (location.hash !== "#/p/"+id) return;
+  p.retry = store.get("retry:"+id)==="yes";
+  if (p.retry) {
+    resetClock(id);
+    clock.hint = !!store.get("assisted:"+id);
+  }
   state.cur = p;
   store.set("last", p.id);
   const reviewDue = p.due && p.due <= today(), mock = state.mock?.id === p.id, last = p.lastSolve;
@@ -1101,21 +1055,26 @@ async function openProblem(id) {
     <div class="sub"><span class="pill ${p.difficulty}">${p.difficulty}</span>${p.due && !reviewDue ? `<span class="tag">Next review ${esc(p.due)}</span>` : ""}${last?.min != null ? `<span class="tag">Last solve ${last.min} min${last.hint ? " · hint" : ""}</span>` : ""}</div>
     ${mock ? `<div class="review-banner mock" id="mockBanner">${icon("clock")}<span><b>Mock interview.</b> The topic and hints stay hidden until you're Accepted. Say your approach out loud before you code.</span>
       <button class="btn" id="mockReveal">Reveal topic</button></div>` : ""}
-    ${reviewDue ? `<div class="review-banner">${icon("clock")}<span><b>Review due.</b> Solve it again from scratch, without looking at your old code.</span>
-      <button class="btn" id="reviewFresh">Clear editor</button></div>` : ""}
+    <div class="study-actions"><button class="btn" id="flag">Flag for review</button>
+      <button class="btn" id="saveAttempt">Save attempt</button>
+      <button class="btn" id="attemptMode">${p.retry?"Return to original":"Retry from scratch"}</button></div>
+    ${p.retry?'<p class="quiet">Retry · Your original draft is separate.</p>':reviewDue?'<p class="quiet">Review due. Retry from scratch to practice recall.</p>':""}
+    ${byId(id).practice.recalled?`<p class="quiet">Recalled without a hint · ${esc(byId(id).practice.recalled)}</p>`:""}
     ${p.statement}
     ${p.examples.map((e, i) => `<h3>Example ${i + 1}</h3>
       <div class="example"><pre>${esc(e.input)}</pre><pre class="out"><span class="k">Output:</span> ${esc(e.expected)}</pre></div>`).join("")}
     <details><summary>Hint: pattern</summary><div class="body">${esc(p.hint.pattern)}</div></details>
+    ${traces[id]?`<details><summary>Predict the next step</summary><div class="body trace">${traceHTML(id)}</div></details>`:""}
     <details><summary>Study material</summary><div class="body">
-      <a href="${p.hint.url}" target="_blank" rel="noopener">usaco.guide: ${esc(p.hint.module)}</a><br>Similar to ${esc(p.hint.similar)}</div></details>
+      <a href="${p.hint.url}" target="_blank" rel="noopener">usaco.guide: ${esc(p.hint.module)}</a><br>
+      ${p.source ? `<a href="${esc(p.source)}" target="_blank" rel="noopener">NeetCode 150 · ${esc(state.list.find(x => x.id === p.id)?.ncTitle)}</a>` : "Similar to " + esc(p.hint.similar)}</div></details>
     <details id="sol"><summary>Reference solution (spoiler)</summary><div class="body"><pre>Loading…</pre></div></details>
     <div class="notes-box"><label for="noteIn">My notes <span class="note-state" id="noteState"></span></label>
       <textarea id="noteIn" rows="4" placeholder="The trick was… / mistakes I made… (saved automatically)">${esc(p.note)}</textarea></div>`;
   $("#sol").addEventListener("toggle", async e => {
     if (e.target.open) e.target.querySelector("pre").textContent = (await api("/api/solution/" + p.id)).code;
   }, { once: true });
-  $("#desc").querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => { if (d.open) clock.hint = true; }));
+  $("#desc").querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => { if (d.open) { clock.hint = true; if (p.retry) store.set("assisted:"+id,"yes"); } }));
   if (mock) {
     $("#mockReveal").onclick = () => revealMock(true);
     if (!state.mock.started) { state.mock.started = true; startTimer(45 * 60e3); }
@@ -1129,13 +1088,17 @@ async function openProblem(id) {
       $("#noteState").textContent = "Saved";
     }, 600);
   });
-  if (reviewDue) $("#reviewFresh").onclick = () => { editor.setValue(p.starter); store.set("draft:" + p.id, null); editor.focus?.(); };
+  bindAttempt(p);
   $("#customLabel").textContent = `Your input: one JSON value per line, in order (${p.params.join(", ")})`;
   if (state.customFor !== p.id) { $("#customIn").value = p.sample; state.customFor = p.id; }
   $("#desc").scrollTop = 0;
-  editor.setValue(store.get("draft:" + id) ?? p.code);
+  $("#ws").scrollTop = 0;
+  state.loadingCode = true;
+  editor.setValue(p.retry ? store.get("attempt:" + id) ?? p.starter : store.get("draft:" + id) ?? p.code);
+  state.loadingCode = false;
   $("#result").innerHTML = EMPTY;
   document.title = p.title + " · Ascend";
+  $("#ws").removeAttribute("aria-busy");
   updateCrumb();
   editor.refresh();
 }
@@ -1145,6 +1108,7 @@ function renderResult(r, kind) {
   const title = good && kind === "run" ? "Examples passed" : good && kind === "custom" ? "Matches the expected output" : r.verdict;
   let h = `<div class="verdict ${good ? "good" : "bad"}"><span class="v">${esc(title)}</span>
     <span class="m">${kind === "custom" ? (r.ms ? `${r.ms} ms` : "") : `${r.passed} / ${r.total} tests passed`}${r.ms && kind !== "custom" ? ` · slowest ${r.ms} ms` : ""}</span></div>`;
+  if (kind==="submit" && good) h += `<div class="reflect">${r.recalled?"Recalled on a later day without opening a hint. ":""}Why does your approach work? Explain the time and space costs.</div>`;
   if (r.review) h += `<div class="review-note">${icon("clock")}${esc(r.review)}</div>`;
   if (r.error) h += `<pre class="err">${esc(r.error)}</pre>`;
   r.cases.forEach((c, i) => {
@@ -1166,8 +1130,18 @@ async function go(kind) {
   $("#result").innerHTML = `<div class="empty"><span class="spinner"></span>${{ run: "Running examples", submit: "Judging all tests", custom: "Running your input" }[kind]}…</div>`;
   try {
     const code = editor.getValue();
-    const r = await api("/api/" + kind, { id: state.cur.id, code, input: $("#customIn").value,
+    const current = state.cur;
+    const r = await api("/api/" + kind, { id: current.id, code, retry:current.retry, fresh:current.retry,
+                                          intervals:reviewDays(), input: $("#customIn").value,
                                           seconds: Math.round(clockMs() / 1000), hinted: clock.hint });
+    if (kind==="submit" && r.verdict==="Accepted") {
+      if (store.get("activeDraft")===current.id) store.set("activeDraft",null);
+      if (current.retry) {
+        store.set("retry:"+current.id,null);
+        store.set("assisted:"+current.id,"yes");
+      }
+    }
+    if (state.cur!==current || $("#ws").hidden) return;
     renderResult(r, kind);
     // The runner hides its own frames, so the last solution.py frame is the line in your code that crashed.
     const crash = [...(r.error || "").matchAll(/File "solution\.py", line (\d+)/g)].pop();
@@ -1198,7 +1172,7 @@ $("#customToggle").onclick = () => {
 };
 $("#customSample").onclick = () => { if (state.cur) $("#customIn").value = state.cur.sample; };
 $("#customRun").onclick = () => go("custom");
-$("#reviewChip").onclick = () => setFilter("status", "review");
+
 
 async function openNotes() {
   const notes = await api("/api/notes");
@@ -1277,7 +1251,10 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") $("#tMenu").
 $("#run").onclick = () => go("run");
 $("#submit").onclick = () => go("submit");
 $("#reset").onclick = () => {
-  if (state.cur && confirm("Replace your code with the starter?")) { editor.setValue(state.cur.starter); store.set("draft:" + state.cur.id, null); }
+  if (state.cur && confirm("Replace your code with the starter?")) {
+    editor.setValue(state.cur.starter);
+    attemptChanged();
+  }
 };
 const step = d => { const ids = seqIds(), id = ids[ids.indexOf(state.cur?.id) + d]; if (id) location.hash = "#/p/" + id; };
 $("#prev").onclick = () => step(-1);
@@ -1312,17 +1289,21 @@ function route() {
   document.querySelectorAll("[data-show]").forEach(el => (el.hidden = el.dataset.show !== view));
   if (id) openProblem(id);
   else {
-    const road = location.hash === "#/roadmap";
-    if ($("#roadPage").hidden === road) $("#homeMain").scrollTop = 0;  // switching between Problems and Roadmap
-    $("#probPage").hidden = road;
-    $("#roadPage").hidden = !road;
-    $("#home").classList.toggle("road", road);
-    $("#navRoadmap").setAttribute("aria-current", road ? "page" : "false");
-    stopTimer(); document.title = road ? "Roadmap · Ascend" : "Ascend"; loadList();
+    const target = ({"#/review":"reviewPage","#/problems":"probPage","#/original":"roadPage"})[location.hash] || "focusPage";
+    if ($("#"+target).hidden) $("#homeMain").scrollTop=0;
+    for (const name of ["focusPage","reviewPage","probPage","roadPage"]) $("#"+name).hidden = name!==target;
+    store.set("origin",location.hash || "#/roadmap");
+    for (const [name,id] of [["focusPage","navRoadmap"],["reviewPage","navReview"],["probPage","navProblems"]])
+      $("#"+id).setAttribute("aria-current",target===name?"page":"false");
+    stopTimer();
+    document.title = ({focusPage:"Roadmap",reviewPage:"Review",probPage:"All Problems",roadPage:"Original plan"})[target]+" · Ascend";
+    loadList();
   }
 }
 window.addEventListener("hashchange", route);
-loadList().then(route);
+$(".skip-main").onclick = e => { e.preventDefault(); $("#homeMain").focus(); };
+bindStudy();
+if (location.hash.startsWith("#/p/")) loadList().then(route); else route();
 </script>
 </body>
 </html>
