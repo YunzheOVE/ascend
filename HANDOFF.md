@@ -2,6 +2,10 @@
 
 Start with [AGENTS.md](AGENTS.md), [the curriculum](ROADMAP.md), [problem coverage](docs/problem-audit.md) and the local data/LEARNER.md when present. All implementation is local. The 199 baseline IDs and original order are intact. The full bank has 344 exercises, including 145 new ones in nc/ and five reused IDs for the NeetCode collection. The curriculum has 82 Core, 143 Reinforcement and 119 Extra. Mixed interviews reuse IDs.
 
+## Private sync
+
+See [laptop setup](README.md#private-sync). The manual roadmap button flushes notes and syncs browser drafts through the localhost judge. Only the nested data repository exchanges practice files. Keep the outer repository limited to data/README.md under that path. Run test_sync.py and test_study.py with disposable fixtures. Two-device transfer and conflict refusal were tested locally. The next check is restoring on the actual laptop before practice.
+
 ## Topic map
 
 Map is the default. The topicView browser preference remembers List or Map. Both views share one set of task panels, including quick checks and the original mixed interview action. Study progress drives the active marker. Browsing another topic changes only the open panel. The narrow layout places that panel directly below the selected stop.

@@ -127,6 +127,12 @@
   .side-nav button[aria-pressed="true"] { background:var(--surface-2); color:var(--text); }
   .side-nav .cnt { margin-left:auto; font-size:12px; color:var(--faint); font-variant-numeric:tabular-nums; }
   .side-foot { margin-top:auto; } .side-foot kbd { margin-left:auto; }
+  #syncError { margin:12px 16px; padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--surface); }
+  #sideSync:disabled { color:var(--text); cursor:progress; }
+  @media (prefers-reduced-motion:no-preference) {
+    #sideSync:disabled svg { animation:syncTurn 1s linear infinite; }
+    @keyframes syncTurn { to { transform:rotate(360deg); } }
+  }
   .side-prog { padding:14px; border:1px solid var(--border); border-radius:14px; background:var(--bg); }
   .ringrow { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
   .ringwrap { position:relative; width:58px; height:58px; flex:none; }
@@ -486,6 +492,7 @@
       <a href="#/problems" id="navProblems"><svg aria-hidden="true" class="i"><use href="#i-grid"/></svg>All Problems</a>
     </nav>
     <div class="side-foot">
+      <button id="sideSync" aria-label="Sync" title="Sync practice with private GitHub repo"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-3L3 10m0-6v6h6m-5 4a8 8 0 0 0 14 3l3-3m0 6v-6h-6"/></svg><span>Sync</span></button>
       <button id="sideRandom" aria-label="Random unsolved" title="Random unsolved"><svg aria-hidden="true" class="i"><use href="#i-shuffle"/></svg><span>Random unsolved</span></button>
       <button id="sideMock" aria-label="Mock interview" title="Start a timed interview"><svg aria-hidden="true" class="i"><use href="#i-clock"/></svg><span>Mock interview</span></button>
       <button id="sideNotes" aria-label="My notes" title="Read all your notes"><svg aria-hidden="true" class="i"><use href="#i-grid"/></svg><span>My notes</span></button>
@@ -495,6 +502,7 @@
     </div>
   </aside>
   <main class="home-main" id="homeMain" tabindex="-1">
+    <div id="syncError" hidden role="alert"></div>
     <div class="home-inner study" id="focusPage"></div>
     <div class="home-inner study" id="reviewPage" hidden></div>
     <div class="home-inner" id="probPage" hidden>
@@ -590,7 +598,13 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 const icon = (name, cls = "") => `<svg aria-hidden="true" class="i ${cls}"><use href="#i-${name}"/></svg>`;
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-  set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} },
+  set(k, v) {
+    try {
+      if (this.get(k) !== v && /^(activeDraft$|(?:draft|attempt|retry|assisted):)/.test(k))
+        localStorage.setItem("dirty:"+k, "1");
+      v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v);
+    } catch {}
+  },
 };
 const state = { list: [], cur: null };
 const EMPTY = `<div class="empty"><kbd>Ctrl</kbd> <kbd>Enter</kbd> runs the examples. <kbd>Ctrl</kbd> <kbd>'</kbd> submits all hidden tests, including large inputs that need the right time complexity.</div>`;
@@ -670,6 +684,72 @@ function statusBadge(s) {
 }
 
 // ---------- home ----------
+const pendingNotes = new Map();
+function queueNote(id, note) {
+  const prev = pendingNotes.get(id);
+  clearTimeout(prev?.timer);
+  const item = {
+    save() {
+      clearTimeout(item.timer);
+      return item.promise ??= (async () => {
+        await prev?.promise;
+        const ok = await api("/api/notes", {id, note}).then(r=>r.ok, ()=>false);
+        if (pendingNotes.get(id) === item) {
+          if (ok) pendingNotes.delete(id);
+          else item.promise = null;
+          if (state.cur?.id === id) $("#noteState").textContent = ok ? "Saved" : "Save failed";
+        }
+        return ok;
+      })();
+    }
+  };
+  pendingNotes.set(id,item);
+  item.timer = setTimeout(item.save,600);
+}
+
+$("#sideSync").onclick = async function () {
+  const error = $("#syncError");
+  error.hidden = true;
+  this.disabled = true;
+  this.querySelector("span").textContent = "Syncing…";
+  $("#home").inert = true;
+  try {
+    if (!state.list.length) await loadList();
+    if ((await Promise.all([...pendingNotes.values()].map(n=>n.save()))).includes(false))
+      throw new Error("A note could not be saved. Try Sync again.");
+    const keys = ["activeDraft", ...state.list.flatMap(p =>
+      ["draft:", "attempt:", "retry:", "assisted:"].map(prefix=>prefix+p.id))];
+    const snapshot = Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)]));
+    const first = !store.get("draftSync");
+    const changes = Object.fromEntries(keys.filter(k=>store.get("dirty:"+k) ||
+      (first && snapshot[k] !== null)).map(k=>[k,snapshot[k]]));
+    const result = await api("/api/sync", {changes, first});
+    if (result.error) throw new Error(result.error);
+    for (const k of keys) {
+      if (store.get(k) !== snapshot[k]) continue;
+      if (Object.hasOwn(result.drafts,k)) {
+        const value = result.drafts[k];
+        if (value == null) localStorage.removeItem(k);
+        else localStorage.setItem(k,value);
+      }
+      localStorage.removeItem("dirty:"+k);
+    }
+    localStorage.setItem("draftSync","1");
+    await loadList();
+    toast("Practice synced");
+  } catch (e) {
+    error.textContent = "Sync stopped. " + e.message;
+    error.hidden = false;
+    $("#homeMain").scrollTop = 0;
+    error.scrollIntoView({block:"nearest"});
+  } finally {
+    $("#home").inert = false;
+    this.disabled = false;
+    this.querySelector("span").textContent = "Sync";
+    this.focus({preventScroll:true});
+  }
+};
+
 const ui = { status: "all", priority:"all", source:"all", pattern:"all", diff: "any", q: "" };
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const solvedOf = list => list.filter(p => p.status === "solved").length;
@@ -1079,14 +1159,9 @@ async function openProblem(id) {
     $("#mockReveal").onclick = () => revealMock(true);
     if (!state.mock.started) { state.mock.started = true; startTimer(45 * 60e3); }
   }
-  let noteTimer;
   $("#noteIn").addEventListener("input", e => {  // autosave after a short pause in typing
-    clearTimeout(noteTimer);
     $("#noteState").textContent = "…";
-    noteTimer = setTimeout(async () => {
-      await api("/api/notes", { id: p.id, note: e.target.value });
-      $("#noteState").textContent = "Saved";
-    }, 600);
+    queueNote(p.id, e.target.value);
   });
   bindAttempt(p);
   $("#customLabel").textContent = `Your input: one JSON value per line, in order (${p.params.join(", ")})`;

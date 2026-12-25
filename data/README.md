@@ -1,6 +1,6 @@
 # Your data
 
-The judge saves your own work here. Everything in this folder except this file is git-ignored, so it stays on your machine and `git pull` never touches it.
+The app repository ignores everything here except this file. Optional [private sync](../README.md#private-sync) uses a separate Git repository in this directory.
 
 | Path | What it holds |
 |------|---------------|
@@ -12,5 +12,6 @@ The judge saves your own work here. Everything in this folder except this file i
 | `reviews.json` | Your spaced-repetition review schedule |
 | `solves.json` | Each accepted solve: date, minutes taken, and whether you opened a hint |
 | `notes.json` | Your notes on each problem |
+| `drafts.json` | Browser drafts, retry state and active draft saved by Sync |
 
-The files are created as you use the judge; a fresh clone starts empty. To move saved progress to another computer, copy this folder. Browser drafts, selected starting stage and review interval preferences stay in browser storage. Use **Save attempt** before moving to keep your latest code on disk.
+Files appear as you practice. **Save attempt** writes code to disk. **Sync** exchanges practice files and drafts between configured devices. Placement and review interval preferences stay in browser storage.

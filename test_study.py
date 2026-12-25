@@ -16,7 +16,8 @@ import server as s
 def fixture(port=0):
     with tempfile.TemporaryDirectory() as folder, s.ThreadingHTTPServer(("127.0.0.1", port), s.Handler) as http:
         host = f"127.0.0.1:{http.server_port}"
-        files = {name: os.path.join(folder, name) for name in ("SOLUTIONS", "REVIEWS", "NOTES", "PROGRESS", "SOLVES")}
+        files = {name: os.path.join(folder, os.path.basename(getattr(s, name)))
+                 for name in ("SOLUTIONS", "REVIEWS", "NOTES", "PROGRESS", "SOLVES")}
         with patch.multiple(s, DATA=folder, ALLOWED_HOSTS={host}, _tests={}, **files):
             t = threading.Thread(target=http.serve_forever, daemon=True)
             t.start()

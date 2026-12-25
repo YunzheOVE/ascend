@@ -12,6 +12,7 @@ from datetime import date, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import problems as P
+import practice_sync
 
 PORT = 8000
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -239,9 +240,10 @@ class Handler(BaseHTTPRequestHandler):
             with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
                 return self.reply(200, f.read(), "text/html; charset=utf-8")
         if path == "/api/problems":
-            prog, reviews, notes = load_progress(), load_json(REVIEWS), load_json(NOTES)
-            study = load_json(os.path.join(DATA, "practice.json"))
-            solves = load_json(SOLVES)
+            with _lock:
+                prog, reviews, notes = load_progress(), load_json(REVIEWS), load_json(NOTES)
+                study = load_json(os.path.join(DATA, "practice.json"))
+                solves = load_json(SOLVES)
             return self.reply(200, [{**CURRICULUM[p.id], "practice": study.get(p.id, {}),
                                      "lastSolve": (solves.get(p.id) or [None])[-1],
                                      "original": not hasattr(p, "number"), "id": p.id, "title": p.title, "difficulty": p.difficulty, "status": prog.get(p.id, ""),
@@ -282,6 +284,17 @@ class Handler(BaseHTTPRequestHandler):
                 or self.headers.get("Content-Type") != "application/json":
             return self.reply(403, {"error": "forbidden"})
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+        if self.path == "/api/sync":
+            if origin != "http://" + self.headers.get("Host", ""):
+                return self.reply(403, {"error": "forbidden"})
+            try:
+                with _lock:
+                    drafts = practice_sync.sync(DATA, body.get("changes", {}), first=body.get("first"))
+            except practice_sync.SyncError as exc:
+                return self.reply(409, {"error": str(exc)})
+            except (OSError, ValueError, KeyError):
+                return self.reply(500, {"error": "Check the private repository and draft file."})
+            return self.reply(200, {"drafts": drafts})
         p = self.problem(body.get("id"))
         if not p:
             return
@@ -317,9 +330,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(404, {"error": "not found"})
         retry = body.get("retry") is True
         folder = os.path.join(DATA, "retries") if retry else SOLUTIONS
-        os.makedirs(folder, exist_ok=True)
-        with open(os.path.join(folder, p.id + ".py"), "w", encoding="utf-8") as f:
-            f.write(code)
+        with _lock:
+            os.makedirs(folder, exist_ok=True)
+            with open(os.path.join(folder, p.id + ".py"), "w", encoding="utf-8") as f:
+                f.write(code)
         if self.path == "/api/save":
             return self.reply(200, {"saved": os.path.basename(folder) + "/" + p.id + ".py"})
         if self.path == "/api/run":
